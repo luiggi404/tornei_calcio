@@ -34,4 +34,64 @@ public class Partita {
     private Squadra homeTeam;
     @ManyToOne
     private Arbitro arbitro;
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public LocalDateTime getDataEora() {
+        return dataEora;
+    }
+    public void setDataEora(LocalDateTime dataEora) {
+        this.dataEora = dataEora;
+    }
+    public String getLuogo() {
+        return luogo;
+    }
+    public void setLuogo(String luogo) {
+        this.luogo = luogo;
+    }
+    public Integer getGoalsHome() {
+        return goalsHome;
+    }
+    public void setGoalsHome(Integer goalsHome) {
+        this.goalsHome = goalsHome;
+    }
+    public Integer getGoalsAway() {
+        return goalsAway;
+    }
+    public void setGoalsAway(Integer goalsAway) {
+        this.goalsAway = goalsAway;
+    }
+    public Stato getStato() {
+        return stato;
+    }
+    public void setStato(Stato stato) {
+        this.stato = stato;
+    }
+    public Torneo getTorneo() {
+        return torneo;
+    }
+    public void setTorneo(Torneo torneo) {
+        this.torneo = torneo;
+    }
+    public Squadra getAwayTeam() {
+        return awayTeam;
+    }
+    public void setAwayTeam(Squadra awayTeam) {
+        this.awayTeam = awayTeam;
+    }
+    public Squadra getHomeTeam() {
+        return homeTeam;
+    }
+    public void setHomeTeam(Squadra homeTeam) {
+        this.homeTeam = homeTeam;
+    }
+    public Arbitro getArbitro() {
+        return arbitro;
+    }
+    public void setArbitro(Arbitro arbitro) {
+        this.arbitro = arbitro;
+    }
 }

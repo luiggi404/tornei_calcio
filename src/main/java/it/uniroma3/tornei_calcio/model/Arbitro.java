@@ -22,4 +22,34 @@ public class Arbitro {
     private Integer codiceArbitrariale; 
     @OneToMany(mappedBy = "arbitro")
     private List<Partita> partite;
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public String getNome() {
+        return nome;
+    }
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+    public String getCognome() {
+        return cognome;
+    }
+    public void setCognome(String cognome) {
+        this.cognome = cognome;
+    }
+    public Integer getCodiceArbitrariale() {
+        return codiceArbitrariale;
+    }
+    public void setCodiceArbitrariale(Integer codiceArbitrariale) {
+        this.codiceArbitrariale = codiceArbitrariale;
+    }
+    public List<Partita> getPartite() {
+        return partite;
+    }
+    public void setPartite(List<Partita> partite) {
+        this.partite = partite;
+    }
 }

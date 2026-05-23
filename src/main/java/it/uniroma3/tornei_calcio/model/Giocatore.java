@@ -29,4 +29,46 @@ public class Giocatore {
     private Ruolo ruolo;
     @ManyToOne
     private Squadra squadra;
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public String getNome() {
+        return nome;
+    }
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+    public String getCognome() {
+        return cognome;
+    }
+    public void setCognome(String cognome) {
+        this.cognome = cognome;
+    }
+    public LocalDate getDataNascita() {
+        return dataNascita;
+    }
+    public void setDataNascita(LocalDate dataNascita) {
+        this.dataNascita = dataNascita;
+    }
+    public Integer getAltezza() {
+        return altezza;
+    }
+    public void setAltezza(Integer altezza) {
+        this.altezza = altezza;
+    }
+    public Ruolo getRuolo() {
+        return ruolo;
+    }
+    public void setRuolo(Ruolo ruolo) {
+        this.ruolo = ruolo;
+    }
+    public Squadra getSquadra() {
+        return squadra;
+    }
+    public void setSquadra(Squadra squadra) {
+        this.squadra = squadra;
+    }
 }

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lista dei tornei</title>
+    </head>
+    <body>
+        <div th:if="${tornei == null || tornei.isEmpty()}">Non ci sono tornei nel sistema</div>
+        
+        <ul>
+            <li th:each="torneo : ${tornei}">
+                <a th:href="@{'/tornei/' + ${torneo.id}}" th:text="${torneo.nome}">titolo</a>
+            </li>
+        </ul>
+    </body>
+</html>
