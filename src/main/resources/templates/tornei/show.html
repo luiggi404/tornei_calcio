@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title th:text="${torneo.nome} + ' — Torneo'">Torneo</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+	<style>
+		*{ margin:0; padding:0; box-sizing:border-box; }
+		body{ font-family:'Inter',sans-serif; background:#0f172a; color:white; min-height:100vh; }
+		.nav{ display:flex; align-items:center; gap:2rem; padding:1rem 2rem; background:#111827; border-bottom:1px solid rgba(255,255,255,0.06); }
+		.logo{ font-size:1.2rem; font-weight:800; text-decoration:none; color:white; }
+		.nav-links{ display:flex; align-items:center; gap:1.25rem; }
+		.nav a{ text-decoration:none; color:#cbd5e1; }
+		.nav a:hover{ color:white; }
+		.container{ max-width:1000px; margin:auto; padding:3rem 1.5rem; }
+		.header{ margin-bottom:1.5rem; }
+		.header h1{ font-size:2rem; margin-bottom:0.25rem; }
+		.header p{ color:#94a3b8; }
+		.meta{ display:flex; gap:1rem; margin-top:0.75rem; }
+		.badge{ padding:0.5rem 0.85rem; border-radius:12px; background:#111827; border:1px solid rgba(255,255,255,0.04); color:#cbd5e1; }
+		.actions{ margin-top:1.25rem; display:flex; gap:0.75rem; }
+		.btn{ padding:0.7rem 1rem; border-radius:12px; text-decoration:none; font-weight:700; }
+		.btn-primary{ background:#22c55e; color:white; }
+		.btn-secondary{ background:rgba(255,255,255,0.06); color:white; border:1px solid rgba(255,255,255,0.08); }
+		.section{ margin-top:1.75rem; border-radius:12px; background:#0b1220; padding:1rem; border:1px solid rgba(255,255,255,0.04); }
+		table{ width:100%; border-collapse:collapse; }
+		th,td{ padding:0.75rem; text-align:left; border-bottom:1px solid rgba(255,255,255,0.03); }
+		th{ color:#94a3b8; font-weight:600; font-size:0.9rem; }
+		@media(max-width:768px){ .container{ padding:2rem 0.75rem; } }
+	</style>
+</head>
+<body>
+
+<nav class="nav">
+	<a href="/" class="logo">⚽ TorneiCalcio</a>
+	<div class="nav-links">
+		<a href="/">Home</a>
+		<a href="/tornei">Tornei</a>
+		<a href="/squadre/list">Squadre</a>
+		<a th:if="${torneo != null}" th:href="@{'/tornei/' + ${torneo.id} + '/calendario'}">Calendario</a>
+		<a th:if="${torneo != null}" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Classifica</a>
+	</div>
+</nav>
+<div class="container">
+
+	<div class="header">
+		<h1 th:text="${torneo.nome}">Nome Torneo</h1>
+		<p th:text="${torneo.descrizione}">Descrizione torneo</p>
+
+		<div class="meta">
+			<div class="badge" th:text="${torneo.anno}">Anno</div>
+			<div class="badge" th:text="${#lists.size(torneo.squadre)} + ' squadre'">N squadre</div>
+		</div>
+
+		<div class="actions">
+			<a class="btn btn-primary" th:href="@{'/tornei/' + ${torneo.id} + '/calendario'}">Vai al calendario</a>
+			<a class="btn btn-secondary" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Vai alla classifica</a>
+			<a class="btn btn-secondary" href="/tornei">Torna ai tornei</a>
+		</div>
+	</div>
+
+	<div class="section">
+		<h3>Squadre partecipanti</h3>
+		<div th:if="${torneo.squadre == null or #lists.isEmpty(torneo.squadre)}" style="color:#94a3b8; padding:1rem 0;">Nessuna squadra registrata</div>
+		<div th:if="${torneo.squadre != null and !#lists.isEmpty(torneo.squadre)}">
+			<table>
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>Nome</th>
+						<th>Giocatori</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="s, i : ${torneo.squadre}">
+						<td th:text="${i.count}"></td>
+						<td><a th:href="@{'/squadre/' + ${s.id}}" th:text="${s.nome}" class="team-link"></a></td>
+						<td><a th:href="@{'/squadre/' + ${s.id}}" th:text="${s.giocatori != null ? s.giocatori.size() : 0}" class="muted"></a></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+</div>
+
+</body>
+</html>
+

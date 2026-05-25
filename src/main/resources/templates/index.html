@@ -1,13 +1,191 @@
+<!-- index.html -->
 <!DOCTYPE html>
-<html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>
-        TorneiCalcio - Homepage
-    </title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TorneiCalcio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:#0f172a;
+            color:white;
+            min-height:100vh;
+        }
+
+        .nav{
+            position:sticky;
+            top:0;
+            z-index:100;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:1rem 2rem;
+            background:rgba(15,23,42,0.8);
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-left{
+            display:flex;
+            align-items:center;
+            gap:2rem;
+        }
+
+        .logo{
+            font-size:1.2rem;
+            font-weight:800;
+            text-decoration:none;
+            color:white;
+        }
+
+        .nav a{
+            text-decoration:none;
+            color:#cbd5e1;
+            transition:0.2s;
+            font-weight:500;
+        }
+
+        .nav a:hover{
+            color:white;
+        }
+
+        .hero{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:8rem 2rem;
+        }
+
+        .hero-content{
+            max-width:700px;
+        }
+
+        .hero-badge{
+            display:inline-block;
+            padding:0.45rem 1rem;
+            border-radius:999px;
+            background:rgba(34,197,94,0.15);
+            border:1px solid rgba(34,197,94,0.3);
+            color:#4ade80;
+            font-size:0.9rem;
+            margin-bottom:1.5rem;
+        }
+
+        .hero h1{
+            font-size:4rem;
+            line-height:1.1;
+            margin-bottom:1.5rem;
+            font-weight:800;
+        }
+
+        .hero p{
+            color:#94a3b8;
+            font-size:1.1rem;
+            line-height:1.7;
+            margin-bottom:2rem;
+        }
+
+        .hero-buttons{
+            display:flex;
+            justify-content:center;
+            gap:1rem;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:0.95rem 1.5rem;
+            border-radius:14px;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.25s;
+        }
+
+        .btn-primary{
+            background:#22c55e;
+            color:white;
+        }
+
+        .btn-primary:hover{
+            transform:translateY(-2px);
+            background:#16a34a;
+        }
+
+        .btn-secondary{
+            background:rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.08);
+            color:white;
+        }
+
+        .btn-secondary:hover{
+            background:rgba(255,255,255,0.12);
+        }
+
+        @media(max-width:768px){
+
+            .hero h1{
+                font-size:2.5rem;
+            }
+
+            .nav{
+                padding:1rem;
+            }
+
+        }
+    </style>
 </head>
 <body>
-    <div>
+
+<nav class="nav">
+        <div class="nav-left">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
         <a href="/tornei">Tornei</a>
+        <a href="/squadre/list">Squadre</a>
     </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            Stagione 2026
+        </div>
+
+        <h1>
+            Segui tornei e classifiche
+            in tempo reale
+        </h1>
+
+        <p>
+            Visualizza classifiche, statistiche e risultati
+            delle squadre in un'interfaccia moderna e veloce.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/tornei" class="btn btn-primary">
+                Vai ai tornei
+            </a>
+
+            <a href="/tornei" class="btn btn-secondary">
+                Esplora classifiche
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
 </body>
 </html>

@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import it.uniroma3.tornei_calcio.model.Torneo;
 import it.uniroma3.tornei_calcio.service.TorneoService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @Controller
 @RequestMapping("/tornei")
@@ -35,6 +37,24 @@ public class TorneoController {
         else{
             return "redirect:/tornei";
         }
-        return "torneo/show";
+        return "tornei/show";
     }
+
+    @GetMapping("{id}/classifica")
+    public String classifica(@PathVariable Long id, Model model) {
+
+        model.addAttribute("torneo", torneoService.findById(id).orElse(null));
+        model.addAttribute("classifica",torneoService.getClassifica(id));
+        return "tornei/classifica";
+    }
+
+    @GetMapping("/{id}/calendario")
+    public String getCalendario(@PathVariable Long id, Model model) {
+        Optional<Torneo> t = torneoService.findById(id);
+        model.addAttribute("partite",torneoService.getPartiteProgrammate(id));
+        model.addAttribute("torneo",t.get());
+        return "tornei/calendario";
+    }
+    
+    
 }

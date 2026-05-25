@@ -20,4 +20,5 @@ public class PartitaService {
     public List<Partita> findAll(){
         return partitaRepository.findAll();
     }
+    
 }

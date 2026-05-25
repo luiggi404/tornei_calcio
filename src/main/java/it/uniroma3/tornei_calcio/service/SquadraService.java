@@ -20,4 +20,5 @@ public class SquadraService {
     public List<Squadra> findAll(){
         return this.squadraRepository.findAll();
     }
+    
 }
