@@ -1,0 +1,13 @@
+package it.uniroma3.tornei_calcio.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import it.uniroma3.tornei_calcio.model.Commento;
+
+@Repository
+public interface CommentoRepository extends JpaRepository {
+    public List<Commento> findByPartitaId(Long id);
+}
