@@ -30,14 +30,12 @@ public class CommentoController {
     private final UtenteService utenteService;
     private final PartitaService partitaService;
 
-    // Costruttore per Dependency Injection
     public CommentoController(CommentoService commentoService, UtenteService utenteService, PartitaService partitaService) {
         this.commentoService = commentoService;
         this.utenteService = utenteService;
         this.partitaService = partitaService;
     }
 
-    // Corretto {id} in {partitaId} per allinearlo con la @PathVariable
     @GetMapping("/partite/{partitaId}")
     public String getCommenti(@PathVariable Long partitaId, Model model) {
         Optional<Partita> partitaOptional = partitaService.findById(partitaId);

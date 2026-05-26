@@ -59,8 +59,12 @@ public class TorneoService {
 
     return classifica;
     }
-    
+
     public List<Partita> getPartiteProgrammate (Long id){
         return torneoRepository.findPartiteByIdAndStato(id, Stato.SCHEDULED);
     }
+
+    public Torneo save(Torneo torneo) {
+    return torneoRepository.save(torneo);
+}
 }
