@@ -90,6 +90,9 @@
             <div class="badge played" th:if="${p.stato.name() == 'PLAYED'}">Giocata</div>
             <div class="badge scheduled" th:if="${p.stato.name() == 'SCHEDULED'}">Programmata</div>
             <div class="luogo" th:text="${p.luogo}"></div>
+            <div style="margin-top:0.5rem;">
+                <a class="action-link action-secondary" th:href="@{'/commenti/partite/' + ${p.id}}">Commenti</a>
+            </div>
         </div>
     </div>
 </div>

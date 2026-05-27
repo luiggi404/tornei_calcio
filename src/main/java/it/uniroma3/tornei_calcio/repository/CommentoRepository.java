@@ -8,6 +8,6 @@ import org.springframework.stereotype.Repository;
 import it.uniroma3.tornei_calcio.model.Commento;
 
 @Repository
-public interface CommentoRepository extends JpaRepository {
+public interface CommentoRepository extends JpaRepository<Commento, Long> {
     public List<Commento> findByPartitaId(Long id);
 }

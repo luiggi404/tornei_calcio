@@ -47,7 +47,7 @@ public class CommentoController {
             List<Commento> commenti = commentoService.findByPartitaId(partitaId);
             model.addAttribute("commenti", commenti);
             
-            return "partite/commenti";
+            return "commenti/partite";
         }
         
         return "redirect:/tornei"; // Se la partita non esiste, evita il crash e reindirizza
@@ -89,7 +89,7 @@ public class CommentoController {
                 commentoModificato.setTesto(modificaCommento);
                 commentoService.saveCommento(commentoModificato);
                 Long partitaId = commentoModificato.getPartita().getId();
-                return "redirect:/commenti/partite" + partitaId;
+                return "redirect:/commenti/partite/" + partitaId;
             }
             else{
                 return "redirect:/commenti/";

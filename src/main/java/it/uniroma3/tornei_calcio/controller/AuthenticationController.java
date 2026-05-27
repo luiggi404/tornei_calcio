@@ -17,10 +17,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 
 
 @Controller
+@RequestMapping("authentication")
 public class AuthenticationController {
     private final CredenzialiService credenzialiService;
 
@@ -28,10 +30,12 @@ public class AuthenticationController {
         this.credenzialiService = credenzialiService;
     }
     @GetMapping("/register")
-    public String registerForm(@PathVariable Long id, Model model) {
-        model.addAttribute("user",new Utente());
-        model.addAttribute("credenziali", new Credenziali());
-        return "authentication/utenteRegistrato";
+    public String registerForm(Model model) {
+        model.addAttribute("utente",new Utente());
+        Credenziali credenziali = new Credenziali();
+        credenziali.setRole(Credenziali.DEFAULT_ROLE);
+        model.addAttribute("credenziali", credenziali);
+        return "authentication/registraUtente";
     }
 
     @GetMapping("/login")
@@ -49,11 +53,8 @@ public class AuthenticationController {
         if(!bindingResultUtente.hasErrors() && !credenzialiBindingResult.hasErrors()){
             credenziali.setUtente(utente);
             credenzialiService.saveCredenziali(credenziali);
-            return "redirect:/";
+            return "authentication/utenteRegistrato";
         }
         return "authentication/registraUtente";
     }
-    
-    
-    
 }

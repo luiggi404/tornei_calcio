@@ -8,7 +8,17 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class HomeController {
     @GetMapping("/")
     public String getHome() {
-        return "index.html";
+        return "index";
+    }
+
+    @GetMapping("/index")
+    public String getIndex() {
+        return "index";
+    }
+
+    @GetMapping("/index.html")
+    public String getIndexHtml() {
+        return "index";
     }
     
 }

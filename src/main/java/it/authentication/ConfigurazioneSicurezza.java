@@ -11,7 +11,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
-import static it.uniroma3.tornei_calcio.model.Credenziali.ADMIN_ROLE;
 
 @Configuration
 @EnableWebSecurity
@@ -41,13 +40,13 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws 
 
     httpSecurity.authorizeHttpRequests(authorize -> {
         // 1. Rotte pubbliche in GET (Home, registrazione, asset statici ed eventuali rotte pubbliche del torneo)
-        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/register", "/css/**", "/images/**", "/favicon.ico").permitAll();
+        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/authentication/**", "/css/**", "/images/**", "/favicon.ico").permitAll();
         
         // Se vuoi che chiunque possa vedere i tornei o le partite senza essere loggato, aggiungile qui:
-        authorize.requestMatchers(HttpMethod.GET, "/tornei/**", "/squadre/**").permitAll();
+        authorize.requestMatchers(HttpMethod.GET, "/tornei/**", "/squadre/**", "/commenti/**").permitAll();
 
         // 2. Rotte pubbliche in POST (Registrazione e Login)
-        authorize.requestMatchers(HttpMethod.POST, "/register", "/login").permitAll();
+        authorize.requestMatchers(HttpMethod.POST, "/authentication/register", "/login").permitAll();
 
         // 3. Rotte protette per l'Admin (Creazione tornei, gestione squadre, ecc.)
         // Nota: Assicurati di importare ADMIN_ROLE corretto dal tuo nuovo model, o usa la stringa diretta se non hai la costante
@@ -60,9 +59,9 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws 
 
     // Il blocco formLogin rimane identico
     httpSecurity.formLogin(form -> {
-        form.loginPage("/login").permitAll();
-        form.defaultSuccessUrl("/", true);
-        form.failureUrl("/login?error=true");
+        form.loginPage("/authentication/login").permitAll();
+        form.defaultSuccessUrl("/index.html", true);
+        form.failureUrl("/authentication/login?error=true");
     });
 
     // Il blocco logout rimane identico
