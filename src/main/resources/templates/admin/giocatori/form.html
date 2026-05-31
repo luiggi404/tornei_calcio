@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title th:text="${giocatore.id != null ? 'Modifica Giocatore' : 'Nuovo Giocatore'}">Giocatore</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+	<a href="/" class="logo">⚽ TorneiCalcio</a>
+	<div class="nav-links">
+		<a href="/">Home</a>
+		<a href="/tornei">Tornei</a>
+		<a href="/squadre/list">Squadre</a>
+	</div>
+</nav>
+
+<div class="container">
+	<div class="card">
+		<div class="header">
+			<h1 th:text="${giocatore.id != null ? 'Modifica Giocatore' : 'Nuovo Giocatore'}">Giocatore</h1>
+			<p th:text="${giocatore.id != null ? 'Aggiorna i dati del giocatore.' : 'Inserisci i dati del nuovo giocatore.'}">Inserisci i dati del giocatore.</p>
+		</div>
+
+		<form th:action="@{/admin/giocatori}" action="/admin/giocatori" method="post" th:object="${giocatore}">
+			<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+			<input type="hidden" th:if="${giocatore.id != null}" th:field="*{id}" />
+
+			<div class="form-grid">
+				<div class="field">
+					<label for="nome">Nome</label>
+					<input id="nome" type="text" th:field="*{nome}" />
+					<div class="error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+				</div>
+
+				<div class="field">
+					<label for="cognome">Cognome</label>
+					<input id="cognome" type="text" th:field="*{cognome}" />
+					<div class="error" th:if="${#fields.hasErrors('cognome')}" th:errors="*{cognome}"></div>
+				</div>
+
+				<div class="field">
+					<label for="dataNascita">Data nascita</label>
+					<input id="dataNascita" type="date" th:field="*{dataNascita}" />
+					<div class="error" th:if="${#fields.hasErrors('dataNascita')}" th:errors="*{dataNascita}"></div>
+				</div>
+
+				<div class="field">
+					<label for="squadraId">Squadra</label>
+					<select id="squadraId" name="squadraId">
+						<option value="">Seleziona una squadra</option>
+						<option th:each="s : ${squadre}"
+								th:value="${s.id}"
+								th:text="${s.nome}"
+								th:selected="${giocatore.squadra != null and giocatore.squadra.id == s.id}">
+						</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="actions">
+				<button class="btn primary" type="submit" th:text="${giocatore.id != null ? 'Aggiorna' : 'Crea'}">Salva</button>
+				<a class="btn secondary" href="/giocatori">Annulla</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+</body>
+</html>

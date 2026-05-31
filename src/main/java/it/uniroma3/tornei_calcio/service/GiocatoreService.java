@@ -21,4 +21,7 @@ public class GiocatoreService {
     public List<Giocatore> findAll(){
         return giocatoreRepository.findAll();
     }
+    public void save(Giocatore giocatore){
+        giocatoreRepository.save(giocatore);
+    }
 }

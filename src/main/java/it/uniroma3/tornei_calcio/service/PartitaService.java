@@ -20,5 +20,8 @@ public class PartitaService {
     public List<Partita> findAll(){
         return partitaRepository.findAll();
     }
+    public void save(Partita partita){
+        partitaRepository.save(partita);
+    }
     
 }

@@ -2,6 +2,7 @@ package it.uniroma3.tornei_calcio.service;
 
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -11,6 +12,7 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class CredenzialiService {
+    @Autowired
     private PasswordEncoder passwordEncoder;
     private CredenzialiRepository credenzialiRepository;
 

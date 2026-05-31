@@ -73,7 +73,6 @@ public class CommentoController {
                 
                 return "redirect:/commenti/partite/" + idPartita;
             }
-            
             return "redirect:/tornei";
     }
     //modifica commento
@@ -84,7 +83,7 @@ public class CommentoController {
             Utente utente = utenteService.findByUsername(nomeUtente);
             //TODO: process POST request
             Optional<Commento> commento = commentoService.CommentofindById(commentoId);
-            if(commento.isPresent() && commento.get().getUtente()==utente){
+            if(commento.isPresent() && commento.get().getUtente().getId()==utente.getId()){
                 Commento commentoModificato = commento.get();
                 commentoModificato.setTesto(modificaCommento);
                 commentoService.saveCommento(commentoModificato);

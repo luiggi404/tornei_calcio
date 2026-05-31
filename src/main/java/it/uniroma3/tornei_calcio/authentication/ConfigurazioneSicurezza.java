@@ -1,4 +1,4 @@
-package it.authentication;
+package it.uniroma3.tornei_calcio.authentication;
 
 import javax.sql.DataSource;
 import org.springframework.context.annotation.Bean;
@@ -46,7 +46,7 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws 
         authorize.requestMatchers(HttpMethod.GET, "/tornei/**", "/squadre/**", "/commenti/**").permitAll();
 
         // 2. Rotte pubbliche in POST (Registrazione e Login)
-        authorize.requestMatchers(HttpMethod.POST, "/authentication/register", "/login").permitAll();
+        authorize.requestMatchers(HttpMethod.POST, "/authentication/register", "/authentication/login").permitAll();
 
         // 3. Rotte protette per l'Admin (Creazione tornei, gestione squadre, ecc.)
         // Nota: Assicurati di importare ADMIN_ROLE corretto dal tuo nuovo model, o usa la stringa diretta se non hai la costante
@@ -60,7 +60,8 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws 
     // Il blocco formLogin rimane identico
     httpSecurity.formLogin(form -> {
         form.loginPage("/authentication/login").permitAll();
-        form.defaultSuccessUrl("/index.html", true);
+        form.loginProcessingUrl("/authentication/login");
+        form.defaultSuccessUrl("/", true);
         form.failureUrl("/authentication/login?error=true");
     });
 

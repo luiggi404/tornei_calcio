@@ -1,30 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Commenti partita</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-	<style>
-		*{ margin:0; padding:0; box-sizing:border-box; }
-		body{ font-family:'Inter',sans-serif; background:#0f172a; color:#fff; min-height:100vh; }
-		.nav{ display:flex; align-items:center; gap:1.5rem; padding:1rem 2rem; background:#111827; border-bottom:1px solid rgba(255,255,255,0.06); }
-		.nav a{ color:#cbd5e1; text-decoration:none; font-weight:600; }
-		.logo{ font-weight:800; font-size:1.15rem; color:#fff; }
-		.container{ max-width:960px; margin:auto; padding:3rem 1.5rem; }
-		.card{ background:#111827; border:1px solid rgba(255,255,255,0.06); border-radius:18px; padding:1.25rem; margin-bottom:1rem; }
-		.muted{ color:#94a3b8; }
-		.comment{ border-top:1px solid rgba(255,255,255,0.06); padding-top:1rem; margin-top:1rem; }
-		.field{ margin-bottom:1rem; }
-		label{ display:block; margin-bottom:.4rem; color:#cbd5e1; }
-		textarea{ width:100%; min-height:120px; padding:.8rem .9rem; border-radius:12px; border:1px solid rgba(255,255,255,0.12); background:#0b1220; color:white; resize:vertical; }
-		.btn{ display:inline-block; padding:.7rem 1rem; border-radius:12px; text-decoration:none; font-weight:700; border:none; cursor:pointer; }
-		.primary{ background:#22c55e; color:white; }
-		.secondary{ background:rgba(255,255,255,0.06); color:white; border:1px solid rgba(255,255,255,0.08); }
-		.actions{ display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1rem; }
-	</style>
+	<link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
 <nav class="nav">
@@ -36,12 +16,7 @@
 
 <div class="container">
 	<div class="card">
-		<h1 th:text="${partita != null ? partita.homeTeam.nome + ' vs ' + partita.awayTeam.nome : 'Partita'}">Partita</h1>
-		<p class="muted" th:text="${partita != null ? partita.luogo : ''}" style="margin-top:.35rem;"></p>
-		<div class="actions" th:if="${partita != null and partita.torneo != null}">
-			<a class="btn secondary" th:href="@{'/tornei/' + ${partita.torneo.id} + '/calendario'}">Torna al calendario</a>
-			<a class="btn secondary" th:href="@{'/tornei/' + ${partita.torneo.id} + '/classifica'}">Vai alla classifica</a>
-		</div>
+		<a class="btn secondary" th:href="@{'/tornei/' + ${partita.torneo.id} + '/classifica'}">Vai alla classifica</a>
 	</div>
 
 	<div class="card">
@@ -63,10 +38,17 @@
 			<div class="comment" th:each="commento : ${commenti}">
 				<strong th:text="${commento.utente != null ? commento.utente.username : 'Utente'}"></strong>
 				<p th:text="${commento.testo}" style="margin-top:.35rem;"></p>
+
+				<form th:action="@{'/commenti/partite/' + ${commento.id} + '/modifica'}" method="post" style="margin-top:.5rem;">
+					<div class="field">
+						<textarea name="modificaCommento" th:text="${commento.testo}"></textarea>
+					</div>
+					<button class="btn secondary" type="submit">Modifica</button>
+				</form>
+
 			</div>
 		</div>
 	</div>
 </div>
 </body>
 </html>
-

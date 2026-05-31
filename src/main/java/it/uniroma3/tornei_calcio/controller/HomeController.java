@@ -10,15 +10,5 @@ public class HomeController {
     public String getHome() {
         return "index";
     }
-
-    @GetMapping("/index")
-    public String getIndex() {
-        return "index";
-    }
-
-    @GetMapping("/index.html")
-    public String getIndexHtml() {
-        return "index";
-    }
     
 }

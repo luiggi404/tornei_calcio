@@ -20,5 +20,8 @@ public class SquadraService {
     public List<Squadra> findAll(){
         return this.squadraRepository.findAll();
     }
+    public void save(Squadra squadra){
+        squadraRepository.save(squadra);
+    }
     
 }
