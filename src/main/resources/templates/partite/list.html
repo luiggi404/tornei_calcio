@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste delle partite</title>
+</head>
+<body>
+    <div class="container">
+        <div th:if="${partite == null || partite.isEmpty()}">
+            Nessuna partita disponibile
+        </div>
+        <div class="card" th:each="partita : ${partite}">
+            <p th:text="${partita.homeTeam.nome + ' vs ' + partita.awayTeam.nome}"></p>
+            <p th:text="${partita.luogo}"></p>
+            <p th:text="${partita.dataEora}"></p>
+            <p th:text="${partita.stato}"></p>
+            <a sec:authorize="hasAuthority('ADMIN')"
+               th:href="@{'/admin/partite/' + ${partita.id} + '/modifica'}">
+            Modifica partita
+        </a>
+        </div>
+    </div>
+</body>
+</html>

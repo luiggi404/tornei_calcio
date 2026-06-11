@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="logo"> Tornei Calcio</a>
+        <div class="nav-links">
+            <a href="/tornei"> Tornei</a>
+            <a href="/squadre/list">Squadre</a>
+            <a href="/authentication/login">Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="card">
+            <h1>Pannello degli Admin</h1>
+            <p class="muted">Gestisci i contenuti del sito</p>
+        </div>
+        <div class="card">
+            <h2>Tornei</h2>
+            <p class="muted">Crea, modifica ed elimina i tornei</p>
+            <a class="btn primary" href="/tornei/admin/tornei/new">Nuovo Torneo</a>
+            <a class="btn secondary" href="/tornei">Visualizza tutti i tornei</a>
+        </div>
+        <div class="card">
+            <h2>Giocatori</h2>
+            <p>Aggiungi o modifica giocatori</p>
+            <a class="btn primary" href="/admin/giocatori/new">Nuovo Giocatore</a>
+            <a class="btn secondary" href="/giocatori">Lista dei Giocatori</a>
+        </div>
+        <div class="card">
+            <h2>Partite</h2>
+            <p>Registra una partita: </p>
+            <a class="btn primary" href="/admin/partite/new">Nuova partita</a>
+            <a class="btn secondary" href="/partite">Lista delle partite</a>
+        </div>
+    </div>
+</body>
+</html>

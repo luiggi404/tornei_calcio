@@ -11,12 +11,12 @@ TRUNCATE TABLE commento, partita, torneo_squadre, giocatore, torneo, squadra, ar
 
 -- 1. Inseriamo gli utenti (Struttura corretta senza colonna ruolo)
 INSERT INTO utente (id, username, password) VALUES 
-(999, 'admin', '$2a$10$GVvQmYguHtoVVey/2lMp7eKWmjWo8887D01t/jkunMeYBmpxT3u1W'),
+(999, 'admin', '$2a$10$/Li1PYQWWk/WUlIugbnh6eSfekS2scRQl5OovkfWtX2Ygb0/vkpPe'),
 (1000, 'user', '$2a$10$GVvQmYguHtoVVey/2lMp7eKWmjWo8887D01t/jkunMeYBmpxT3u1W');
 
 -- 2. Inseriamo le credenziali con la colonna 'role' stringa mappata sui corrispettivi utenti
 INSERT INTO credenziali (id, username, password, role, utente_id) VALUES 
-(999, 'admin', '$2a$10$GVvQmYguHtoVVey/2lMp7eKWmjWo8887D01t/jkunMeYBmpxT3u1W', 'ADMIN', 999),
+(999, 'admin', '$2a$10$/Li1PYQWWk/WUlIugbnh6eSfekS2scRQl5OovkfWtX2Ygb0/vkpPe', 'ADMIN', 999),
 (1000, 'user', '$2a$10$GVvQmYguHtoVVey/2lMp7eKWmjWo8887D01t/jkunMeYBmpxT3u1W', 'DEFAULT', 1000);
 
 -- 3. Chiudiamo la relazione bidirezionale OneToOne

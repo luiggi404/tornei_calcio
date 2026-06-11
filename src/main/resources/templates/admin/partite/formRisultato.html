@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Risultato</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Risultato partita</h2>
+        <form th:object="${partita}"
+              th:action="@{'/admin/partite/' + ${partita.id} + '/risultato'}"
+              method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="field">
+                <label>Gol fatti in casa</label>
+                <input type="number" th:field="${partita.goalsHome}">
+            </div>
+            <div class="field">
+                <label>Gol fatti fuori casa</label>
+                <input type="number" th:field="${partita.goalsAway}">
+            </div>
+            <button type="submit" class="btn primary">Salva</button>
+        </form>
+    </div>
+</body>
+</html>

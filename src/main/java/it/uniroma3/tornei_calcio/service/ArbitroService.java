@@ -20,4 +20,7 @@ public class ArbitroService {
     public List<Arbitro> findAll(){
         return arbitroRepository.findAll();
     }
+    public void save(Arbitro arbitro){
+        arbitroRepository.save(arbitro);
+    }
 }

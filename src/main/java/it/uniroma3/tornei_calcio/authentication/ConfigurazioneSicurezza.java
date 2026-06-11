@@ -40,10 +40,10 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws 
 
     httpSecurity.authorizeHttpRequests(authorize -> {
         // 1. Rotte pubbliche in GET (Home, registrazione, asset statici ed eventuali rotte pubbliche del torneo)
-        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/authentication/**", "/css/**", "/images/**", "/favicon.ico").permitAll();
+        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/css/**", "/images/**", "/favicon.ico").permitAll();
         
         // Se vuoi che chiunque possa vedere i tornei o le partite senza essere loggato, aggiungile qui:
-        authorize.requestMatchers(HttpMethod.GET, "/tornei/**", "/squadre/**", "/commenti/**").permitAll();
+        authorize.requestMatchers(HttpMethod.GET, "/tornei/**", "/squadre/**", "/commenti/**","/partite/**").permitAll();
 
         // 2. Rotte pubbliche in POST (Registrazione e Login)
         authorize.requestMatchers(HttpMethod.POST, "/authentication/register", "/authentication/login").permitAll();

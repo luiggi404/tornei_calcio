@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista arbitri</title>
+</head>
+<body>
+    <div class="container">
+        <div th:if="${arbitri == null || arbitri.isEmpty()}">
+            <p>Nessun arbitro presente nella lista</p>
+        </div>
+        <div class="field"
+             th:each="arbitro:${arbitri}">
+            <p th:text="${arbitro.nome}"></p>
+            <p th:text="${arbitro.cognome}"></p>
+            <p th:text="${arbitro.codiceArbitrariale}"></p>
+            <a sec:authorize="hasAuthority('ADMIN')"
+               th:href="@{'/admin/arbitri/' + ${arbitro.id} + '/modifica'}">Modifica</a>
+        </div>
+    </div>
+</body>
+</html>

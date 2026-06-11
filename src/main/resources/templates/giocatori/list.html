@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giocatori</title>
+</head>
+<body>
+    <div class="container">
+        <div class="page header">
+            <h2>Lista dei giocatori</h2>
+            <p>Visualizza la lista dei giocatori</p>
+        </div>
+        <div class="giocatori-grid">
+            <div class="empty" th:if="${giocatori == null || giocatori.isEmpty()}">
+                Nessun giocatore disponibile
+            </div>
+            <div class="card" th:each="giocatore : ${giocatori}">
+                <div class="info-giocatore">
+                    <h3 th:text="${giocatore.nome}"></h3>
+                    <h3 th:text="${giocatore.cognome}"></h3>
+                    <p th:text="${giocatore.dataNascita}"></p>
+                    <p th:text="${giocatore.altezza}"></p>
+                    <a sec:authorize="hasAuthority('ADMIN')"
+                    class="card action"
+                    th:href="@{'/admin/giocatori/' + ${giocatore.id} + '/modifica'}">
+                    Modifica Giocatore</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

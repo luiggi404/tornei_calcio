@@ -40,7 +40,7 @@ public class SquadraController {
         model.addAttribute("squadre",squadraService.findAll());
         return "squadre/list";
     }
-
+    
     @GetMapping("/admin/new")
     public String creazioneSquadra(Model model) {
         Squadra squadra = new Squadra();

@@ -23,7 +23,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 @Controller
-@RequestMapping("/giocatori")
 public class GiocatoreController {
     private final GiocatoreService giocatoreService;
     private final SquadraService squadraService;
@@ -32,7 +31,7 @@ public class GiocatoreController {
         this.giocatoreService = giocatoreService;
         this.squadraService = squadraService;
     }
-    @GetMapping("/{id}")
+    @GetMapping("/giocatori/{id}")
     public String show(@PathVariable Long id,Model model) {
         Optional<Giocatore> giocatore = giocatoreService.findById(id);
         if(!giocatore.isEmpty()){
@@ -44,15 +43,21 @@ public class GiocatoreController {
         }
     }
 
-    @GetMapping("admin/giocatori/new")
+    @GetMapping("/giocatori")
+    public String list(Model model) {
+        model.addAttribute("giocatori",giocatoreService.findAll());
+        return "giocatori/list";
+    }
+
+    @GetMapping("/admin/giocatori/new")
     public String creaGiocatore(Model model) {
         Giocatore giocatore = new Giocatore();
         model.addAttribute("giocatore",giocatore);
         model.addAttribute("squadre",squadraService.findAll());
-        return "giocatori/form";
+        return "admin/giocatori/form";
     }
 
-    @PostMapping("admin/giocatori/new")
+    @PostMapping("/admin/giocatori/save")
     public String save(@Valid @ModelAttribute Giocatore giocatore, BindingResult bindingResult,Model model,
         @RequestParam(required = false) Long squadraId
     ) {
@@ -67,7 +72,7 @@ public class GiocatoreController {
         return "redirect:/giocatori";
     }
 
-    @GetMapping("admin/giocatori/{id}/modifica")
+    @GetMapping("/admin/giocatori/{id}/modifica")
     public String modificaGiocatore(@PathVariable Long id,Model model) {
         Optional<Giocatore> optional = giocatoreService.findById(id);
         if(!optional.isEmpty()){

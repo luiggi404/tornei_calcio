@@ -3,6 +3,8 @@ package it.uniroma3.tornei_calcio.model;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -20,6 +22,7 @@ public class Torneo {
     private Long id;
     @Column(nullable = false)
     private String nome;
+    @DateTimeFormat(iso=DateTimeFormat.ISO.DATE)
     @Column(nullable = false)
     private LocalDate anno;
     private String descrizione;

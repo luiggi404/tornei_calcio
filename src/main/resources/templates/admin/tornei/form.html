@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+    <div class="card">
+        <form th:object="${torneo}"
+              th:action="@{/tornei/admin/tornei}"
+              method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="field">
+            <a href="/tornei">Tutti i tornei</a>
+        </div>
+        <div class="field">
+            <label>Nome</label>
+            <input type="text" th:field="*{nome}"/>
+        </div>
+        <div class="field">
+             <label>Anno</label>
+             <input type="date" th:field="*{anno}">
+        </div>
+        <div class="field">
+            <label>Descrizione</label>
+             <textarea th:field="*{descrizione}"></textarea>
+        </div>
+        <div class="field">
+            <label>Squadre nel torneo</label>
+            <div th:if="${torneo.squadre == null or torneo.squadre.isEmpty()}" class="muted">
+                Nessuna squadra aggiunta
+            </div>
+            <div th:each="s :${torneo.squadre}">
+                <input type="hidden" name="squadraIds" th:value="${s.id}"/>
+                <span th:text="${s.nome}"></span>
+            </div>
+        </div>
+        <div class="field">
+            <label>Aggiungi squadra</label>
+            <select name="squadraId">
+                <option value=""> Seleziona </option>
+                <option th:each="s : ${squadre}"
+                        th:value="${s.id}"
+                        th:text="${s.nome}">
+                </option>
+            </select>
+            <button type="submit" name="action" value="aggiungiSquadra">Aggiungi</button>
+        </div>
+        <button type="submit" name="action" value="salva" class="btn primary">Salva torneo</button>
+        </form>
+    </div>
+    </div>
+</body>
+</html>

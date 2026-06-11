@@ -1,6 +1,7 @@
 <!-- tornei.html -->
 <!DOCTYPE html>
-<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+                xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,7 +43,7 @@
                 <div class="icon">
                     ⚽
                 </div>
-
+                
                 <div class="torneo-info">
                     <h2 th:text="${torneo.nome}"></h2>
 
@@ -59,6 +60,9 @@
             <div class="card-actions">
                 <a class="card-action card-action-secondary" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Classifica</a>
                 <a class="card-action card-action-primary" th:href="@{'/tornei/' + ${torneo.id} + '/calendario'}">Calendario</a>
+                <a sec:authorize="hasAuthority('ADMIN')"
+   class="card-action card-action-secondary"
+   th:href="@{'/tornei/admin/tornei/' + ${torneo.id} + '/modifica'}">Modifica</a>
             </div>
 
         </div>

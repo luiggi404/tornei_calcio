@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form partite</title>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <form th:object="${partita}"
+                  th:action="@{/admin/partite/save}"
+                  method="post">
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <div class="field">
+                    <a href="/partite">Tutte le partite</a>
+                </div>
+
+                <div class="field">
+                    <label>Data</label>
+                    <input type="datetime-local" th:field="*{dataEora}">
+                </div>
+
+                <div class="field">
+                    <label>Luogo</label>
+                    <input type="text" th:field="*{luogo}">
+                </div>
+                <div class="field">
+                    <label>Aggiungi una squadra in casa:</label>
+                    <select name="homeTeamId">
+                        <option value="">Seleziona</option>
+                        <option th:each="s:${squadre}"
+                                th:value="${s.id}"
+                                th:text="${s.nome}">
+                        </option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Aggiungi squadra fuoricasa:</label>
+                    <select name="awayTeamId">
+                        <option value="">Seleziona</option>
+                        <option th:each="s:${squadre}"
+                                th:value="${s.id}"
+                                th:text="${s.nome}">
+                            </option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Aggiungi un arbitro:</label>
+                    <select name="arbitroId">
+                        <option value="">Seleziona</option>
+                        <option th:each="a :${arbitri}"
+                                th:value="${a.id}"
+                                th:text="${a.nome}"
+                                ></option>
+                    </select>
+                </div>
+
+                <button type="submit" name="action" value="salva" class="btn primary">Salva partita</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

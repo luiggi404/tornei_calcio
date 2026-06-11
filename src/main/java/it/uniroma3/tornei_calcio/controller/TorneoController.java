@@ -109,7 +109,7 @@ public class TorneoController {
         torneoService.save(torneo);
         
 
-        return "redirect:/admin/tornei";
+        return "redirect:/tornei";
     }
     @GetMapping("/admin/tornei/{id}/modifica")
     public String ModificaTorneo(@PathVariable Long id, Model model) {
