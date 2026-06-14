@@ -4,17 +4,30 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Form di un Giocatore</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
+	<nav class="nav">
+		<a href="/" class="logo">⚽ TorneiCalcio</a>
+		<div class="nav-links">
+			<a href="/giocatori">Giocatori</a>
+			<a href="/squadre/list">Squadre</a>
+			<a href="/tornei">Tornei</a>
+		</div>
+	</nav>
+
 	<div class="container">
 		<div class="card">
+			<div class="badge">Admin</div>
+			<h1 th:text="${giocatore.id == null ? 'Nuovo giocatore' : 'Modifica giocatore'}">Giocatore</h1>
+			<p class="muted">Inserisci i dati anagrafici e la squadra di appartenenza.</p>
 			<form th:object="${giocatore}"
 				  th:action="@{/admin/giocatori/save}"
 				  method="post">
 			<input type="hidden" th:field="*{id}">
 			<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 			<div class="field" >
-				<a href="/giocatori">Tutti i giocatori</a>
+				<a class="btn secondary" href="/giocatori">Tutti i giocatori</a>
 			</div>
 			<div class="field">
 				<label>Nome</label>
@@ -32,7 +45,20 @@
 				<label>Altezza(cm)</label>
 				<input type="text" th:field="*{altezza}">
 			</div>
-			<button type="submit" name="action" value="salva" class="btn primary">Salva giocatore</button>
+			<div class="field">
+				<label>Squadra</label>
+				<select name="squadraId">
+					<option value="">Nessuna squadra</option>
+					<option th:each="s:${squadre}"
+							th:value="${s.id}"
+							th:text="${s.nome}"
+							th:selected="${giocatore.squadra != null and giocatore.squadra.id == s.id}"></option>
+				</select>
+			</div>
+			<div class="actions">
+				<button type="submit" name="action" value="salva" class="btn primary">Salva giocatore</button>
+				<a class="btn secondary" href="/giocatori">Annulla</a>
+			</div>
 			</form>
 		</div>
 	</div>

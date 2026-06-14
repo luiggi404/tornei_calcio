@@ -1,22 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista arbitri</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
-    <div class="container">
-        <div th:if="${arbitri == null || arbitri.isEmpty()}">
-            <p>Nessun arbitro presente nella lista</p>
+    <nav class="nav">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/tornei">Tornei</a>
+            <a href="/squadre/list">Squadre</a>
         </div>
-        <div class="field"
-             th:each="arbitro:${arbitri}">
-            <p th:text="${arbitro.nome}"></p>
-            <p th:text="${arbitro.cognome}"></p>
-            <p th:text="${arbitro.codiceArbitrariale}"></p>
-            <a sec:authorize="hasAuthority('ADMIN')"
-               th:href="@{'/admin/arbitri/' + ${arbitro.id} + '/modifica'}">Modifica</a>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Arbitri</h1>
+            <p>Elenco degli arbitri disponibili, presentato in schede più ordinate.</p>
+        </div>
+
+        <div class="empty" th:if="${arbitri == null || arbitri.isEmpty()}">
+            Nessun arbitro presente nella lista
+        </div>
+        <div class="stack" th:if="${arbitri != null and !arbitri.isEmpty()}">
+            <div class="list-item" th:each="arbitro:${arbitri}">
+                <div class="badge">Arbitro</div>
+                <h3 th:text="${arbitro.nome + ' ' + arbitro.cognome}"></h3>
+                <p class="muted">Codice arbitrale</p>
+                <div class="detail-value" th:text="${arbitro.codiceArbitrariale}"></div>
+                <div class="actions">
+                    <a sec:authorize="hasAuthority('ADMIN')" class="btn secondary" th:href="@{'/admin/arbitri/' + ${arbitro.id} + '/modifica'}">Modifica</a>
+                </div>
+            </div>
         </div>
     </div>
 </body>

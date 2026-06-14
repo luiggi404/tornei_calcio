@@ -1,32 +1,48 @@
 <!DOCTYPE html>
-<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<html lang="it" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giocatori</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
+    <nav class="nav">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/tornei">Tornei</a>
+            <a href="/squadre/list">Squadre</a>
+        </div>
+    </nav>
+
     <div class="container">
-        <div class="page header">
-            <h2>Lista dei giocatori</h2>
-            <p>Visualizza la lista dei giocatori</p>
+        <div class="page-header">
+            <h1>Giocatori</h1>
+            <p>Visualizza la rosa completa con un layout a schede più leggibile.</p>
         </div>
         <div class="giocatori-grid">
             <div class="empty" th:if="${giocatori == null || giocatori.isEmpty()}">
                 Nessun giocatore disponibile
             </div>
             <div class="card" th:each="giocatore : ${giocatori}">
-                <div class="info-giocatore">
-                    <h3 th:text="${giocatore.nome}"></h3>
-                    <h3 th:text="${giocatore.cognome}"></h3>
-                    <p th:text="${giocatore.dataNascita}"></p>
-                    <p th:text="${giocatore.altezza}"></p>
-                    <a sec:authorize="hasAuthority('ADMIN')"
-                    class="card action"
-                    th:href="@{'/admin/giocatori/' + ${giocatore.id} + '/modifica'}">
-                    Modifica Giocatore</a>
+                <div class="badge" th:text="${giocatore.ruolo != null ? giocatore.ruolo : 'Giocatore'}">Giocatore</div>
+                <h3 th:text="${giocatore.nome + ' ' + giocatore.cognome}"></h3>
+                <p class="muted" th:text="${giocatore.squadra != null ? giocatore.squadra.nome : 'Nessuna squadra assegnata'}"></p>
+                <div class="detail-grid">
+                    <div>
+                        <div class="muted">Nascita</div>
+                        <div class="detail-value" th:text="${giocatore.dataNascita}"></div>
+                    </div>
+                    <div>
+                        <div class="muted">Altezza</div>
+                        <div class="detail-value" th:text="${giocatore.altezza + ' cm'}"></div>
+                    </div>
                 </div>
-
+                <div class="actions">
+                    <a class="btn secondary" th:href="@{'/giocatori/' + ${giocatore.id}}">Dettagli</a>
+                    <a sec:authorize="hasAuthority('ADMIN')" class="btn primary" th:href="@{'/admin/giocatori/' + ${giocatore.id} + '/modifica'}">Modifica</a>
+                </div>
             </div>
         </div>
     </div>

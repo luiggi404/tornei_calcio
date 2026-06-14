@@ -4,11 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Squadra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
+    <nav class="nav">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <div class="nav-links">
+            <a href="/squadre/list">Squadre</a>
+            <a href="/tornei">Tornei</a>
+            <a href="/giocatori">Giocatori</a>
+        </div>
+    </nav>
+
     <div class="container">
         <div class="card">
-            
+            <div class="badge">Admin</div>
+            <h1 th:text="${squadra.id == null ? 'Nuova squadra' : 'Modifica squadra'}">Squadra</h1>
+            <p class="muted">Compila i dati principali della squadra.</p>
+
+            <form th:object="${squadra}"
+                  th:action="@{/squadre/admin/new}"
+                  method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="field">
+                    <label>Nome</label>
+                    <input type="text" th:field="*{nome}">
+                </div>
+                <div class="field">
+                    <label>Città</label>
+                    <input type="text" th:field="*{citta}">
+                </div>
+                <div class="field">
+                    <label>Anno di fondazione</label>
+                    <input type="date" th:field="*{annoDiFondazione}">
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn primary">Salva squadra</button>
+                    <a class="btn secondary" href="/squadre/list">Annulla</a>
+                </div>
+            </form>
         </div>
     </div>
 </body>

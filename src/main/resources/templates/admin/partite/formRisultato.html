@@ -1,27 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Risultato</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
     <div class="container">
-        <h2>Risultato partita</h2>
-        <form th:object="${partita}"
-              th:action="@{'/admin/partite/' + ${partita.id} + '/risultato'}"
-              method="post">
-            <input type="hidden" th:field="*{id}">
-            <div class="field">
-                <label>Gol fatti in casa</label>
-                <input type="number" th:field="${partita.goalsHome}">
-            </div>
-            <div class="field">
-                <label>Gol fatti fuori casa</label>
-                <input type="number" th:field="${partita.goalsAway}">
-            </div>
-            <button type="submit" class="btn primary">Salva</button>
-        </form>
+        <div class="card">
+            <div class="badge">Risultato</div>
+            <h1>Risultato partita</h1>
+            <form th:object="${partita}"
+                  th:action="@{'/admin/partite/' + ${partita.id} + '/risultato'}"
+                  method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="field">
+                    <label>Gol fatti in casa</label>
+                    <input type="number" th:field="*{goalsHome}">
+                </div>
+                <div class="field">
+                    <label>Gol fatti fuori casa</label>
+                    <input type="number" th:field="*{goalsAway}">
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn primary">Salva</button>
+                    <a class="btn secondary" href="/partite">Annulla</a>
+                </div>
+            </form>
+        </div>
     </div>
 </body>
 </html>

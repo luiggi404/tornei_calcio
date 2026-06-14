@@ -1,11 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giocatori</title>
+    <title th:text="${giocatore.nome + ' ' + giocatore.cognome} + ' — Giocatore'">Giocatore</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
-    
+    <nav class="nav">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <div class="nav-links">
+            <a href="/giocatori">Giocatori</a>
+            <a href="/squadre/list">Squadre</a>
+            <a href="/tornei">Tornei</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="badge" th:text="${giocatore.ruolo != null ? giocatore.ruolo : 'Giocatore'}">Giocatore</div>
+            <h1 th:text="${giocatore.nome + ' ' + giocatore.cognome}"></h1>
+            <p class="muted" th:text="${giocatore.squadra != null ? giocatore.squadra.nome : 'Nessuna squadra assegnata'}"></p>
+
+            <div class="detail-grid">
+                <div>
+                    <div class="muted">Data di nascita</div>
+                    <div class="detail-value" th:text="${giocatore.dataNascita}"></div>
+                </div>
+                <div>
+                    <div class="muted">Altezza</div>
+                    <div class="detail-value" th:text="${giocatore.altezza + ' cm'}"></div>
+                </div>
+                <div>
+                    <div class="muted">Ruolo</div>
+                    <div class="detail-value" th:text="${giocatore.ruolo != null ? giocatore.ruolo : 'Non impostato'}"></div>
+                </div>
+                <div>
+                    <div class="muted">Squadra</div>
+                    <div class="detail-value" th:text="${giocatore.squadra != null ? giocatore.squadra.nome : 'Senza squadra'}"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="btn secondary" href="/giocatori">Torna ai giocatori</a>
+                <a class="btn secondary" href="/squadre/list">Vai alle squadre</a>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

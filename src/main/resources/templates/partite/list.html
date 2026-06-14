@@ -1,24 +1,53 @@
 <!DOCTYPE html>
-<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<html lang="it" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liste delle partite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
+    <nav class="nav">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <div class="nav-links">
+            <a href="/tornei">Tornei</a>
+            <a href="/squadre/list">Squadre</a>
+            <a href="/giocatori">Giocatori</a>
+        </div>
+    </nav>
+
     <div class="container">
-        <div th:if="${partite == null || partite.isEmpty()}">
+        <div class="page-header">
+            <h1>Partite</h1>
+            <p>Calendario generale delle sfide con stato, luogo e azioni amministrative.</p>
+        </div>
+
+        <div class="empty" th:if="${partite == null || partite.isEmpty()}">
             Nessuna partita disponibile
         </div>
-        <div class="card" th:each="partita : ${partite}">
-            <p th:text="${partita.homeTeam.nome + ' vs ' + partita.awayTeam.nome}"></p>
-            <p th:text="${partita.luogo}"></p>
-            <p th:text="${partita.dataEora}"></p>
-            <p th:text="${partita.stato}"></p>
-            <a sec:authorize="hasAuthority('ADMIN')"
-               th:href="@{'/admin/partite/' + ${partita.id} + '/modifica'}">
-            Modifica partita
-        </a>
+
+        <div class="stack" th:if="${partite != null and !partite.isEmpty()}">
+            <div class="partita-card" th:each="partita : ${partite}">
+                <div class="data-col">
+                    <div class="data" th:text="${#temporals.format(partita.dataEora, 'dd/MM/yyyy')}"></div>
+                    <div class="ora" th:text="${#temporals.format(partita.dataEora, 'HH:mm')}"></div>
+                </div>
+                <div class="match">
+                    <span class="squadra" th:text="${partita.homeTeam != null ? partita.homeTeam.nome : 'Casa'}"></span>
+                    <span class="vs">vs</span>
+                    <span class="squadra away" th:text="${partita.awayTeam != null ? partita.awayTeam.nome : 'Trasferta'}"></span>
+                </div>
+                <div class="meta">
+                    <div class="badge" th:text="${partita.stato}"></div>
+                    <div class="muted" th:text="${partita.luogo}"></div>
+                    <div class="actions">
+                        <a sec:authorize="hasAuthority('ADMIN')" class="btn secondary" th:href="@{'/admin/partite/' + ${partita.id} + '/modifica'}">Modifica</a>
+                        <form sec:authorize="hasAuthority('ADMIN')" th:action="@{'/admin/partite/' + ${partita.id} + '/delete'}" method="post">
+                            <button type="submit" class="btn secondary">Elimina</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </body>

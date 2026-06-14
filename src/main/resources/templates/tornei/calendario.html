@@ -12,14 +12,21 @@
 <nav class="nav">
     <a href="/" class="logo">⚽ TorneiCalcio</a>
     <div class="nav-links">
+        <a href="/tornei">Tornei</a>
+        <a href="/squadre/list">Squadre</a>
         <a th:if="${torneo != null}" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Classifica</a>
     </div>
 </nav>
 
 <div class="container">
-    <div class="header">
-            <a class="action-link action-primary" href="/tornei">Torna ai tornei</a>
-            <a class="action-link action-secondary" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Vai alla classifica</a>
+    <div class="card">
+        <div class="badge">Calendario</div>
+        <h1 th:text="${torneo != null ? torneo.nome : 'Calendario torneo'}">Calendario</h1>
+        <p class="muted">Consulta le partite del torneo in ordine cronologico.</p>
+
+        <div class="actions">
+            <a class="btn primary" href="/tornei">Torna ai tornei</a>
+            <a class="btn secondary" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Vai alla classifica</a>
         </div>
     </div>
 
@@ -43,7 +50,7 @@
             <div class="badge scheduled" th:if="${p.stato.name() == 'SCHEDULED'}">Programmata</div>
             <div class="luogo" th:text="${p.luogo}"></div>
             <div style="margin-top:0.5rem;">
-                <a class="action-link action-secondary" th:href="@{'/commenti/partite/' + ${p.id}}">Commenti</a>
+                <a class="btn secondary" th:href="@{'/commenti/partite/' + ${p.id}}">Commenti</a>
             </div>
         </div>
     </div>

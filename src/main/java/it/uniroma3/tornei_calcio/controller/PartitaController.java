@@ -14,12 +14,12 @@ import it.uniroma3.tornei_calcio.model.Arbitro;
 import it.uniroma3.tornei_calcio.model.Partita;
 import it.uniroma3.tornei_calcio.model.Stato;
 import it.uniroma3.tornei_calcio.service.ArbitroService;
+import it.uniroma3.tornei_calcio.service.CommentoService;
 import it.uniroma3.tornei_calcio.service.PartitaService;
 import it.uniroma3.tornei_calcio.service.SquadraService;
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 
@@ -28,13 +28,14 @@ public class PartitaController {
     private final ArbitroService arbitroService;
     private final SquadraService squadraService;
     private final PartitaService partitaService;
-
+    private final CommentoService commentoService;
 
     public PartitaController(ArbitroService arbitroService, SquadraService squadraService,
-            PartitaService partitaService) {
+            PartitaService partitaService,CommentoService commentoService) {
         this.arbitroService = arbitroService;
         this.squadraService = squadraService;
         this.partitaService = partitaService;
+        this.commentoService = commentoService;
     }
 
     @GetMapping("/partite")
@@ -51,6 +52,7 @@ public class PartitaController {
     @GetMapping("/admin/partite/new")
     public String createForm(Model model) {
         Partita partita = new Partita();
+        partita.setStato(Stato.SCHEDULED);
         model.addAttribute("partita",partita);
         model.addAttribute("squadre",squadraService.findAll());
         model.addAttribute("arbitri",arbitroService.findAll());      
@@ -61,6 +63,12 @@ public class PartitaController {
         @RequestParam(required = false) Long homeTeamId,@RequestParam(required = false) Long awayTeamId,
         @RequestParam(required = false) Long arbitroId
     ) {
+        if (partita.getId() == null) {
+            partita.setStato(Stato.SCHEDULED);
+        } else if (partita.getStato() == null) {
+            partita.setStato(Stato.SCHEDULED);
+        }
+
         if(homeTeamId!=null && awayTeamId!=null && arbitroId!=null){
             squadraService.findById(homeTeamId).ifPresent(s->partita.setHomeTeam(s));
             squadraService.findById(awayTeamId).ifPresent(s->partita.setAwayTeam(s));
@@ -111,7 +119,17 @@ public class PartitaController {
         }
         return "redirect:/partite";
     }
-    
+   @PostMapping("/admin/partite/{id}/delete")
+    public String delete(@PathVariable Long id) {
+        Optional<Partita> opt = partitaService.findById(id);
+        if (opt.isPresent()) {
+            Partita partita = opt.get();
+            commentoService.deleteAll(commentoService.findByPartita(partita));
+            partitaService.delete(partita);
+        }
+        return "redirect:/partite";
+    }
+        
     
     
     

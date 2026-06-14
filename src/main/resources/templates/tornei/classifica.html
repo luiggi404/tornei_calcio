@@ -21,13 +21,18 @@
 </nav>
 
 <div class="container">
-
+    <div class="card">
+        <div class="badge">Classifica</div>
+        <h1 th:text="${torneo != null ? torneo.nome : 'Classifica torneo'}">Classifica</h1>
+        <p class="muted">Aggiornamento della graduatoria del torneo.</p>
+        <div class="actions">
+            <a class="btn primary" href="/tornei">Torna ai tornei</a>
+            <a class="btn secondary" th:if="${torneo != null}" th:href="@{'/tornei/' + ${torneo.id} + '/calendario'}">Vai al calendario</a>
+        </div>
     </div>
 
-    <div class="table-wrapper">
-
+    <div class="table-wrap">
         <table>
-
             <thead>
             <tr>
                 <th>#</th>
@@ -40,49 +45,19 @@
                 <th class="center">GS</th>
             </tr>
             </thead>
-
             <tbody>
-
             <tr th:each="entry, i : ${classifica}">
-
-                <td class="rank"
-                    th:text="${i.count}">
-                </td>
-
-                <td class="team"
-                    th:text="${entry.squadra.nome}">
-                </td>
-
-                <td class="center pts"
-                    th:text="${entry.punti}">
-                </td>
-
-                <td class="center"
-                    th:text="${entry.vittorie}">
-                </td>
-
-                <td class="center"
-                    th:text="${entry.pareggi}">
-                </td>
-
-                <td class="center"
-                    th:text="${entry.perse}">
-                </td>
-
-                <td class="center"
-                    th:text="${entry.goalFatti}">
-                </td>
-
-                <td class="center"
-                    th:text="${entry.goalSubiti}">
-                </td>
-
+                <td class="rank" th:text="${i.count}"></td>
+                <td class="team" th:text="${entry.squadra.nome}"></td>
+                <td class="center pts" th:text="${entry.punti}"></td>
+                <td class="center" th:text="${entry.vittorie}"></td>
+                <td class="center" th:text="${entry.pareggi}"></td>
+                <td class="center" th:text="${entry.perse}"></td>
+                <td class="center" th:text="${entry.goalFatti}"></td>
+                <td class="center" th:text="${entry.goalSubiti}"></td>
             </tr>
-
             </tbody>
-
         </table>
-
     </div>
 
 </div>

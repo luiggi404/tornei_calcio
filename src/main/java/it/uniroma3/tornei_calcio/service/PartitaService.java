@@ -23,5 +23,8 @@ public class PartitaService {
     public void save(Partita partita){
         partitaRepository.save(partita);
     }
+    public void delete(Partita partita){
+        partitaRepository.delete(partita);
+    }
     
 }

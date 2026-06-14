@@ -1,4 +1,3 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -6,24 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TorneiCalcio</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
-
 </head>
 <body>
 
 <nav class="nav">
-        <div class="nav-left">
+    <div class="nav-left">
         <a href="/" class="logo">⚽ TorneiCalcio</a>
         <a href="/tornei">Tornei</a>
         <a href="/squadre/list">Squadre</a>
+    </div>
+    <div class="nav-links">
         <a href="/authentication/login">Login</a>
-        <a href="/authentication/admin/index">Admin</a>
+        <a href="/admin/index">Admin</a>
     </div>
 </nav>
 
 <section class="hero">
-
     <div class="hero-content">
-
         <div class="hero-badge">
             Stagione 2026
         </div>
@@ -34,24 +32,23 @@
         </h1>
 
         <p>
-            Visualizza classifiche, statistiche e risultati
-            delle squadre in un'interfaccia moderna e veloce.
+            Visualizza tornei, risultati, classifiche e squadre in un'interfaccia più pulita, leggibile e veloce da usare.
         </p>
 
         <div class="hero-buttons">
-            <a href="/tornei" class="btn btn-primary">
+            <a href="/tornei" class="btn primary">
                 Vai ai tornei
             </a>
 
-            <a href="/tornei" class="btn btn-secondary">
+            <a href="/tornei" class="btn secondary">
                 Esplora classifiche
             </a>
 
-            <a href="/authentication/login" class="btn btn-secondary">
+            <a href="/authentication/login" class="btn secondary">
                 Login
             </a>
 
-            <a href="/authentication/admin/index" class="btn btn-secondary">
+            <a href="/admin/index" class="btn secondary">
                 Admin
             </a>
         </div>
@@ -59,6 +56,26 @@
     </div>
 
 </section>
+
+<div class="container">
+    <div class="stats-grid">
+        <div class="card">
+            <div class="badge">Tornei</div>
+            <h3>Calendari e classifiche</h3>
+            <p class="muted">Navigazione rapida tra tutte le competizioni pubbliche.</p>
+        </div>
+        <div class="card">
+            <div class="badge">Squadre</div>
+            <h3>Rosa e dettagli</h3>
+            <p class="muted">Schede squadra più ordinate e facili da consultare.</p>
+        </div>
+        <div class="card">
+            <div class="badge">Accesso</div>
+            <h3>Login e admin</h3>
+            <p class="muted">Spazio separato per accesso utente e gestione contenuti.</p>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

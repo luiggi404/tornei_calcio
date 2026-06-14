@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -21,7 +20,6 @@ import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 
@@ -94,11 +92,15 @@ public class TorneoController {
         }
         torneo.setSquadre(squadre);
         if("aggiungiSquadra".equals(action)){
-            squadraService.findById(squadraId).ifPresent(s->{
-                if(!torneo.getSquadre().contains(s)){
-                    torneo.getSquadre().add(s);
-                }
-            });
+            if (squadraId != null) {
+                squadraService.findById(squadraId).ifPresent(s -> {
+                    if (!torneo.getSquadre().contains(s)) {
+                        torneo.getSquadre().add(s);
+                    }
+                });
+            } else {
+                model.addAttribute("errore", "Seleziona una squadra prima di aggiungerla");
+            }
             model.addAttribute("squadre",squadraService.findAll());
             return "admin/tornei/form";
         }

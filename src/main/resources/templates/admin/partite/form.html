@@ -4,10 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form partite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
+    <nav class="nav">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <div class="nav-links">
+            <a href="/partite">Partite</a>
+            <a href="/squadre/list">Squadre</a>
+            <a href="/tornei">Tornei</a>
+        </div>
+    </nav>
+
     <div class="container">
         <div class="card">
+            <div class="badge">Admin</div>
+            <h1 th:text="${partita.id == null ? 'Nuova partita' : 'Modifica partita'}">Partita</h1>
+            <p class="muted">Imposta data, luogo, squadre e arbitro della sfida.</p>
             <form th:object="${partita}"
                   th:action="@{/admin/partite/save}"
                   method="post">
@@ -15,7 +28,12 @@
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
 
                 <div class="field">
-                    <a href="/partite">Tutte le partite</a>
+                    <a class="btn secondary" href="/partite">Vai alle partite</a>
+                </div>
+
+                <div class="field">
+                    <label>Stato partita</label>
+                    <div class="badge" th:text="${partita.stato != null ? partita.stato : 'SCHEDULED'}">SCHEDULED</div>
                 </div>
 
                 <div class="field">
@@ -33,7 +51,8 @@
                         <option value="">Seleziona</option>
                         <option th:each="s:${squadre}"
                                 th:value="${s.id}"
-                                th:text="${s.nome}">
+                                th:text="${s.nome}"
+                                th:selected="${partita.homeTeam != null and partita.homeTeam.id == s.id}">
                         </option>
                     </select>
                 </div>
@@ -43,22 +62,27 @@
                         <option value="">Seleziona</option>
                         <option th:each="s:${squadre}"
                                 th:value="${s.id}"
-                                th:text="${s.nome}">
-                            </option>
+                                th:text="${s.nome}"
+                                th:selected="${partita.awayTeam != null and partita.awayTeam.id == s.id}">
+                        </option>
                     </select>
                 </div>
                 <div class="field">
                     <label>Aggiungi un arbitro:</label>
                     <select name="arbitroId">
                         <option value="">Seleziona</option>
-                        <option th:each="a :${arbitri}"
+                        <option th:each="a:${arbitri}"
                                 th:value="${a.id}"
                                 th:text="${a.nome}"
-                                ></option>
+                                th:selected="${partita.arbitro != null and partita.arbitro.id == a.id}">
+                        </option>
                     </select>
                 </div>
 
-                <button type="submit" name="action" value="salva" class="btn primary">Salva partita</button>
+                <div class="actions">
+                    <button type="submit" name="action" value="salva" class="btn primary">Salva partita</button>
+                    <a class="btn secondary" href="/partite">Annulla</a>
+                </div>
             </form>
         </div>
     </div>

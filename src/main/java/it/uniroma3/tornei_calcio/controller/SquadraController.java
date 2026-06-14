@@ -69,13 +69,26 @@ public class SquadraController {
         else{
             return "redirect:/squadre";
         }
-
     }
-    
-    
-    
-    
-    
-    
+    @PostMapping("/admin/{id}/delete")
+    public String delete(@PathVariable Long id, Model model) {
+        Optional<Squadra> opt = squadraService.findById(id);
+        if (opt.isPresent()) {
+            Squadra squadra = opt.get();
+
+            boolean haPartite = !squadra.getHomePartite().isEmpty() || !squadra.getAwayPartite().isEmpty();
+            boolean haTornei = !squadra.getTornei().isEmpty();
+            boolean haGiocatori = !squadra.getGiocatori().isEmpty();
+
+            if (haPartite || haTornei || haGiocatori) {
+                model.addAttribute("errore", "Impossibile eliminare la squadra: ha partite, tornei o giocatori associati");
+                model.addAttribute("squadre", squadraService.findAll());
+                return "squadre/list";
+            }
+
+            squadraService.delete(squadra);
+        }
+        return "redirect:/squadre";
+    }
     
 }

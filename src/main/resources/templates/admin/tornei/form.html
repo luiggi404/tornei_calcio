@@ -3,54 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Form torneo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
+    <nav class="nav">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <div class="nav-links">
+            <a href="/tornei">Tornei</a>
+            <a href="/squadre/list">Squadre</a>
+            <a href="/giocatori">Giocatori</a>
+        </div>
+    </nav>
+
     <div class="container">
-    <div class="card">
-        <form th:object="${torneo}"
-              th:action="@{/tornei/admin/tornei}"
-              method="post">
-        <input type="hidden" th:field="*{id}"/>
-        <div class="field">
-            <a href="/tornei">Tutti i tornei</a>
+        <div class="card">
+            <div class="badge">Admin</div>
+            <h1 th:text="${torneo.id == null ? 'Nuovo torneo' : 'Modifica torneo'}">Torneo</h1>
+            <p class="muted">Compila i dati del torneo e associa le squadre partecipanti.</p>
+
+            <form th:object="${torneo}" th:action="@{/tornei/admin/tornei}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <div class="error" th:if="${errore != null}" th:text="${errore}"></div>
+
+                <div class="field">
+                    <a class="btn secondary" href="/tornei">Vai ai tornei</a>
+                </div>
+
+                <div class="field">
+                    <label>Nome</label>
+                    <input type="text" th:field="*{nome}">
+                </div>
+
+                <div class="field">
+                    <label>Anno</label>
+                    <input type="date" th:field="*{anno}">
+                </div>
+
+                <div class="field">
+                    <label>Descrizione</label>
+                    <textarea th:field="*{descrizione}"></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Squadre nel torneo</label>
+                    <div th:if="${torneo.squadre == null or torneo.squadre.isEmpty()}" class="muted">
+                        Nessuna squadra aggiunta
+                    </div>
+                    <div th:each="s : ${torneo.squadre}">
+                        <input type="hidden" name="squadraIds" th:value="${s.id}">
+                        <span th:text="${s.nome}"></span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Aggiungi squadra</label>
+                    <select name="squadraId">
+                        <option value="">Seleziona</option>
+                        <option th:each="s : ${squadre}" th:value="${s.id}" th:text="${s.nome}"></option>
+                    </select>
+                    <button type="submit" name="action" value="aggiungiSquadra" class="btn secondary">Aggiungi squadra</button>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" name="action" value="salva" class="btn primary">Salva torneo</button>
+                </div>
+            </form>
         </div>
-        <div class="field">
-            <label>Nome</label>
-            <input type="text" th:field="*{nome}"/>
-        </div>
-        <div class="field">
-             <label>Anno</label>
-             <input type="date" th:field="*{anno}">
-        </div>
-        <div class="field">
-            <label>Descrizione</label>
-             <textarea th:field="*{descrizione}"></textarea>
-        </div>
-        <div class="field">
-            <label>Squadre nel torneo</label>
-            <div th:if="${torneo.squadre == null or torneo.squadre.isEmpty()}" class="muted">
-                Nessuna squadra aggiunta
-            </div>
-            <div th:each="s :${torneo.squadre}">
-                <input type="hidden" name="squadraIds" th:value="${s.id}"/>
-                <span th:text="${s.nome}"></span>
-            </div>
-        </div>
-        <div class="field">
-            <label>Aggiungi squadra</label>
-            <select name="squadraId">
-                <option value=""> Seleziona </option>
-                <option th:each="s : ${squadre}"
-                        th:value="${s.id}"
-                        th:text="${s.nome}">
-                </option>
-            </select>
-            <button type="submit" name="action" value="aggiungiSquadra">Aggiungi</button>
-        </div>
-        <button type="submit" name="action" value="salva" class="btn primary">Salva torneo</button>
-        </form>
-    </div>
     </div>
 </body>
 </html>

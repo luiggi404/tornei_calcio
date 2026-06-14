@@ -23,6 +23,8 @@
 		<p style="color:#94a3b8;">Elenco delle squadre registrate</p>
 	</div>
 
+	<div th:if="${errore != null}" style="color:#ef4444; padding:0.5rem 0;" th:text="${errore}"></div>
+
 	<div class="section">
 		<div th:if="${squadre == null or #lists.isEmpty(squadre)}" style="color:#94a3b8; padding:1rem 0;">Nessuna squadra disponibile</div>
 		<div th:if="${squadre != null and !#lists.isEmpty(squadre)}">
@@ -33,6 +35,7 @@
 						<th>Nome</th>
 						<th>Città</th>
 						<th>Giocatori</th>
+						<th>Azioni</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -41,6 +44,11 @@
 						<td><a th:href="@{'/squadre/' + ${s.id}}" class="team-link" th:text="${s.nome}"></a></td>
 						<td th:text="${s.citta}"></td>
 						<td th:text="${s.giocatori != null ? s.giocatori.size() : 0}"></td>
+						<td>
+							<form th:action="@{'/squadre/admin/' + ${s.id} + '/delete'}" method="post">
+								<button type="submit">Elimina</button>
+							</form>
+						</td>
 					</tr>
 				</tbody>
 			</table>

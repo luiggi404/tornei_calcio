@@ -1,43 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
     <nav class="nav">
-        <a href="/" class="logo"> Tornei Calcio</a>
+        <a href="/" class="logo">Tornei Calcio</a>
         <div class="nav-links">
-            <a href="/tornei"> Tornei</a>
+            <a href="/tornei">Tornei</a>
             <a href="/squadre/list">Squadre</a>
             <a href="/authentication/login">Login</a>
         </div>
     </nav>
 
     <div class="container">
-
-        <div class="card">
+        <div class="page-header">
             <h1>Pannello degli Admin</h1>
-            <p class="muted">Gestisci i contenuti del sito</p>
+            <p>Gestisci tornei, squadre, giocatori e partite con una vista più ordinata.</p>
         </div>
-        <div class="card">
-            <h2>Tornei</h2>
-            <p class="muted">Crea, modifica ed elimina i tornei</p>
-            <a class="btn primary" href="/tornei/admin/tornei/new">Nuovo Torneo</a>
-            <a class="btn secondary" href="/tornei">Visualizza tutti i tornei</a>
-        </div>
-        <div class="card">
-            <h2>Giocatori</h2>
-            <p>Aggiungi o modifica giocatori</p>
-            <a class="btn primary" href="/admin/giocatori/new">Nuovo Giocatore</a>
-            <a class="btn secondary" href="/giocatori">Lista dei Giocatori</a>
-        </div>
-        <div class="card">
-            <h2>Partite</h2>
-            <p>Registra una partita: </p>
-            <a class="btn primary" href="/admin/partite/new">Nuova partita</a>
-            <a class="btn secondary" href="/partite">Lista delle partite</a>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="badge">Tornei</div>
+                <h2>Crea e aggiorna competizioni</h2>
+                <p class="muted">Gestione calendario, squadre iscritte e contenuti pubblici.</p>
+                <div class="actions">
+                    <a class="btn primary" href="/tornei/admin/tornei/new">Nuovo torneo</a>
+                    <a class="btn secondary" href="/tornei">Vai ai tornei</a>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="badge">Giocatori</div>
+                <h2>Rosa e dati anagrafici</h2>
+                <p class="muted">Inserisci o modifica i giocatori delle squadre registrate.</p>
+                <div class="actions">
+                    <a class="btn primary" href="/admin/giocatori/new">Nuovo giocatore</a>
+                    <a class="btn secondary" href="/giocatori">Lista giocatori</a>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="badge">Partite</div>
+                <h2>Programma e risultati</h2>
+                <p class="muted">Aggiungi incontri, arbitri e risultati con poche azioni.</p>
+                <div class="actions">
+                    <a class="btn primary" href="/admin/partite/new">Nuova partita</a>
+                    <a class="btn secondary" href="/partite">Lista partite</a>
+                </div>
+            </div>
         </div>
     </div>
 </body>

@@ -23,5 +23,8 @@ public class SquadraService {
     public void save(Squadra squadra){
         squadraRepository.save(squadra);
     }
+    public void delete(Squadra squadra){
+        squadraRepository.delete(squadra);
+    }
     
 }

@@ -58,10 +58,10 @@
             </div>
 
             <div class="card-actions">
-                <a class="card-action card-action-secondary" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Classifica</a>
-                <a class="card-action card-action-primary" th:href="@{'/tornei/' + ${torneo.id} + '/calendario'}">Calendario</a>
+                <a class="btn secondary" th:href="@{'/tornei/' + ${torneo.id} + '/classifica'}">Classifica</a>
+                <a class="btn primary" th:href="@{'/tornei/' + ${torneo.id} + '/calendario'}">Calendario</a>
                 <a sec:authorize="hasAuthority('ADMIN')"
-   class="card-action card-action-secondary"
+   class="btn secondary"
    th:href="@{'/tornei/admin/tornei/' + ${torneo.id} + '/modifica'}">Modifica</a>
             </div>
 

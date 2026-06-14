@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${nome} + ' — Squadra'">Squadra</title>
+    <title th:text="${squadra.nome} + ' — Squadra'">Squadra</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body>
@@ -12,17 +12,40 @@
 <nav class="nav">
     <a href="/" class="logo">⚽ TorneiCalcio</a>
     <div class="nav-links">
+        <a href="/squadre/list">Squadre</a>
+        <a href="/tornei">Tornei</a>
+        <a href="/giocatori">Giocatori</a>
     </div>
 </nav>
 
 <div class="container">
     <div class="card">
-            <div>Città: <span th:text="${citta}">Città</span></div>
+        <div class="badge">Squadra</div>
+        <h1 th:text="${squadra.nome}">Squadra</h1>
+        <p class="muted" th:text="${squadra.citta}">Città</p>
+
+        <div class="detail-grid">
+            <div>
+                <div class="muted">Fondazione</div>
+                <div class="detail-value" th:text="${squadra.annoDiFondazione}"></div>
+            </div>
+            <div>
+                <div class="muted">Città</div>
+                <div class="detail-value" th:text="${squadra.citta}"></div>
+            </div>
+            <div>
+                <div class="muted">Giocatori</div>
+                <div class="detail-value" th:text="${squadra.giocatori != null ? squadra.giocatori.size() : 0}"></div>
+            </div>
+            <div>
+                <div class="muted">Tornei</div>
+                <div class="detail-value" th:text="${squadra.tornei != null ? squadra.tornei.size() : 0}"></div>
+            </div>
         </div>
 
         <div class="actions">
-            <a class="btn btn-secondary" href="/squadre/list">Torna alle squadre</a>
-            <a class="btn btn-secondary" href="/tornei">Torna ai tornei</a>
+            <a class="btn secondary" href="/squadre/list">Torna alle squadre</a>
+            <a class="btn secondary" href="/tornei">Torna ai tornei</a>
         </div>
     </div>
 </div>
