@@ -47,14 +47,16 @@ INSERT INTO squadra (id, nome, anno_di_fondazione, citta) VALUES
 -- =========================================================================
 INSERT INTO torneo (id, nome, anno, descrizione) VALUES 
 (1, 'Serie A 2024', '2024-08-01', 'Campionato italiano di Serie A'),
-(2, 'Coppa Italia 2024', '2024-09-15', 'Torneo a eliminazione diretta');
+(2, 'Coppa Italia 2024', '2024-09-15', 'Torneo a eliminazione diretta'),
+(3, 'Champions League 2024/25', '2024-09-17', 'Massima competizione calcistica europea per club');
 
 -- =========================================================================
 -- 6. TORNEO_SQUADRE (Tabella di giunzione ManyToMany)
 -- =========================================================================
 INSERT INTO torneo_squadre (tornei_id, squadre_id) VALUES
 (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6),
-(2, 1), (2, 3), (2, 5);
+(2, 1), (2, 3), (2, 5),
+(3, 1), (3, 2), (3, 3), (3, 5);
 
 -- =========================================================================
 -- 7. GIOCATORI
@@ -75,6 +77,23 @@ INSERT INTO partita (id, data_eora, luogo, goals_home, goals_away, stato, torneo
 (2, '2024-09-08 18:00:00', 'San Siro', 0, 0, 'PLAYED', 1, 3, 4, 2),
 (3, '2024-09-15 20:45:00', 'Stadio Olimpico', 3, 2, 'PLAYED', 1, 4, 5, 3),
 (4, '2024-10-01 20:45:00', 'Maradona', NULL, NULL, 'SCHEDULED', 2, 5, 1, 1);
+
+INSERT INTO partita (id, data_eora, luogo, goals_home, goals_away, stato, torneo_id, home_team_id, away_team_id, arbitro_id) VALUES
+-- Serie A 2024 (torneo 1) - giornate 4 e 5
+(5, '2024-09-22 15:00:00', 'Stadio Olimpico', 1, 3, 'PLAYED', 1, 6, 1, 2),
+(6, '2024-09-22 18:00:00', 'San Siro', 2, 2, 'PLAYED', 1, 2, 5, 3),
+(7, '2024-09-29 15:00:00', 'San Siro', NULL, NULL, 'SCHEDULED', 1, 3, 6, 1),
+(8, '2024-09-29 18:00:00', 'Stadio Olimpico', NULL, NULL, 'SCHEDULED', 1, 4, 2, 2),
+(9, '2024-10-06 15:00:00', 'Maradona', NULL, NULL, 'SCHEDULED', 1, 5, 3, 3),
+(10, '2024-10-06 20:45:00', 'Allianz Stadium', NULL, NULL, 'SCHEDULED', 1, 1, 4, 1),
+-- Coppa Italia 2024 (torneo 2) - quarti e semifinale
+(11, '2024-10-08 20:45:00', 'Allianz Stadium', NULL, NULL, 'SCHEDULED', 2, 1, 3, 2),
+(12, '2024-10-22 20:45:00', 'San Siro', NULL, NULL, 'SCHEDULED', 2, 3, 5, 3),
+-- Champions League 2024/25 (torneo 3) - prima giornata e ritorno
+(13, '2024-09-17 21:00:00', 'Allianz Stadium', 2, 1, 'PLAYED', 3, 1, 2, 1),
+(14, '2024-09-18 21:00:00', 'San Siro', 1, 1, 'PLAYED', 3, 3, 5, 2),
+(15, '2024-10-01 21:00:00', 'San Siro', NULL, NULL, 'SCHEDULED', 3, 2, 3, 3),
+(16, '2024-10-02 21:00:00', 'Maradona', NULL, NULL, 'SCHEDULED', 3, 5, 1, 1);
 
 -- =========================================================================
 -- 9. COMMENTI
