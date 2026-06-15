@@ -12,8 +12,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Torneo {
@@ -24,6 +24,7 @@ public class Torneo {
     private String nome;
     @DateTimeFormat(iso=DateTimeFormat.ISO.DATE)
     @Column(nullable = false)
+    @NotNull(message = "La data del torneo è obbligatoria")
     private LocalDate anno;
     private String descrizione;
     @ManyToMany(fetch = FetchType.EAGER)

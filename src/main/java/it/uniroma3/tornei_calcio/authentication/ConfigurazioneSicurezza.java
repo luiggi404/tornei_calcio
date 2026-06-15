@@ -39,6 +39,8 @@ public class ConfigurazioneSicurezza {
 protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws Exception {
 
     httpSecurity.authorizeHttpRequests(authorize -> {
+        // Aggiungi questa riga per permettere a Spring di visualizzare la pagina di errore
+        authorize.requestMatchers("/error").permitAll();
         // 1. Rotte pubbliche in GET (Home, registrazione, asset statici ed eventuali rotte pubbliche del torneo)
         authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/css/**", "/images/**", "/favicon.ico").permitAll();
         
@@ -53,8 +55,10 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws 
         authorize.requestMatchers(HttpMethod.GET, "/admin/**").hasAnyAuthority("ADMIN");
         authorize.requestMatchers(HttpMethod.POST, "/admin/**").hasAnyAuthority("ADMIN");
 
+
         // 4. Tutto il resto richiede il login (es. l'area utente o l'iscrizione a un torneo)
         authorize.anyRequest().authenticated();
+        
     });
 
     // Il blocco formLogin rimane identico

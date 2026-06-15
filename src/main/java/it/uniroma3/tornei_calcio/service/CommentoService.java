@@ -4,13 +4,14 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import it.uniroma3.tornei_calcio.model.Commento;
 import it.uniroma3.tornei_calcio.model.Partita;
 import it.uniroma3.tornei_calcio.repository.CommentoRepository;
-import jakarta.transaction.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 public class CommentoService {
     private CommentoRepository commentoRepository;
 
@@ -33,6 +34,7 @@ public class CommentoService {
         return commentoRepository.findByPartita(partita);
     }
 
+    @Transactional
     public void deleteAll(List<Commento> commenti) {
         commentoRepository.deleteAll(commenti);
     }

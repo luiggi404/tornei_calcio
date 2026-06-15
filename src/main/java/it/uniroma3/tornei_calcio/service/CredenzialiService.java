@@ -2,30 +2,27 @@ package it.uniroma3.tornei_calcio.service;
 
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import it.uniroma3.tornei_calcio.model.Credenziali;
 import it.uniroma3.tornei_calcio.repository.CredenzialiRepository;
-import jakarta.transaction.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 public class CredenzialiService {
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-    private CredenzialiRepository credenzialiRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final CredenzialiRepository credenzialiRepository;
 
     public CredenzialiService(PasswordEncoder passwordEncoder, CredenzialiRepository credenzialiRepo) {
         this.passwordEncoder = passwordEncoder;
         this.credenzialiRepository = credenzialiRepo;
     }
-    @Transactional
     public Credenziali getCredenziali(Long id){
         Optional<Credenziali> credenziali = this.credenzialiRepository.findById(id);
         return credenziali.orElse(null);
     }
-    @Transactional
     public Credenziali getCredenziali(String username){
         Optional<Credenziali> credenziali = credenzialiRepository.findByUsername(username);
         return credenziali.orElse(null);

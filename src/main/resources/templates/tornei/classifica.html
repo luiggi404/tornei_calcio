@@ -1,12 +1,14 @@
-<!-- classifica.html -->
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classifica</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+    <title th:text="${torneo != null ? torneo.nome + ' — Classifica' : 'Classifica'}">Classifica</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
 </head>
 <body>
 
@@ -31,36 +33,64 @@
         </div>
     </div>
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-            <tr>
-                <th>#</th>
-                <th>Squadra</th>
-                <th class="center">Pt</th>
-                <th class="center">V</th>
-                <th class="center">P</th>
-                <th class="center">S</th>
-                <th class="center">GF</th>
-                <th class="center">GS</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="entry, i : ${classifica}">
-                <td class="rank" th:text="${i.count}"></td>
-                <td class="team" th:text="${entry.squadra.nome}"></td>
-                <td class="center pts" th:text="${entry.punti}"></td>
-                <td class="center" th:text="${entry.vittorie}"></td>
-                <td class="center" th:text="${entry.pareggi}"></td>
-                <td class="center" th:text="${entry.perse}"></td>
-                <td class="center" th:text="${entry.goalFatti}"></td>
-                <td class="center" th:text="${entry.goalSubiti}"></td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-
+    <div id="classifica-app" th:data-classifica-json="${classificaJson}"></div>
 </div>
+
+<script type="text/babel">
+/*<![CDATA[*/
+    function TabellaClassifica() {
+        const host = document.getElementById('classifica-app');
+        const jsonRaw = host ? host.getAttribute('data-classifica-json') : '[]';
+        
+        let datiClassifica = [];
+        try {
+            datiClassifica = JSON.parse(jsonRaw || '[]');
+        } catch (e) {
+            console.error("Errore nel parsing dei dati classifica:", e);
+        }
+
+        if (datiClassifica.length === 0) {
+            return <p style={{textAlign: 'center', marginTop: '20px'}}>Nessuna squadra presente in classifica.</p>;
+        }
+
+        return (
+            <div className="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Squadra</th>
+                            <th className="center">Pt</th>
+                            <th className="center">V</th>
+                            <th className="center">P</th>
+                            <th className="center">S</th>
+                            <th className="center">GF</th>
+                            <th className="center">GS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {datiClassifica.map((entry, index) => (
+                        <tr key={index}>
+                            <td className="rank">{index + 1}</td>
+                            <td className="team">{entry.nomeSquadra}</td> 
+                            <td className="center pts">{entry.punti}</td>
+                            <td className="center">{entry.vittorie}</td>
+                            <td className="center">{entry.pareggi}</td>
+                            <td className="center">{entry.perse}</td>
+                            <td className="center">{entry.goalFatti}</td>
+                            <td className="center">{entry.goalSubiti}</td>
+                        </tr>
+                    ))}
+                    </tbody>
+                </table>
+            </div>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('classifica-app'));
+    root.render(<TabellaClassifica />);
+/*]]>*/
+</script>
 
 </body>
 </html>

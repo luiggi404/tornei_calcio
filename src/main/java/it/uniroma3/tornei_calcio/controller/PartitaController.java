@@ -1,6 +1,7 @@
 package it.uniroma3.tornei_calcio.controller;
 
 import java.util.Optional;
+import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -67,6 +68,10 @@ public class PartitaController {
             partita.setStato(Stato.SCHEDULED);
         } else if (partita.getStato() == null) {
             partita.setStato(Stato.SCHEDULED);
+        }
+
+        if (partita.getId() == null && partita.getDataEora() != null && !partita.getDataEora().isAfter(LocalDateTime.now())) {
+            bindingResult.rejectValue("dataEora", "future", "La data e ora della partita devono essere future");
         }
 
         if(homeTeamId!=null && awayTeamId!=null && arbitroId!=null){

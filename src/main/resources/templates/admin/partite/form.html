@@ -39,6 +39,7 @@
                 <div class="field">
                     <label>Data</label>
                     <input type="datetime-local" th:field="*{dataEora}">
+                    <div class="error" th:if="${#fields.hasErrors('dataEora')}" th:errors="*{dataEora}"></div>
                 </div>
 
                 <div class="field">

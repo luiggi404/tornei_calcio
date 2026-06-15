@@ -1,23 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
 
+/*
+  Tema "Serie A" per TorneiCalcio.
+  Palette: blu notte (sfondo) + verde acceso (colore principale, come il logo
+  Serie A Enilive). Ciano, arancio e rosso vengono usati per evidenziare le
+  zone in classifica (Champions League / Europa League / Conference / retrocessione).
+
+  N.B. le regole di colorazione zone in fondo al file assumono una classifica
+  con ~20 squadre (top 4 / 5 / 6 / ultime 3). Se i tuoi tornei hanno un numero
+  diverso di squadre, modifica o rimuovi quei selettori nth-child.
+*/
+
 :root {
-	--bg: #07111f;
-	--bg-accent: #0f1b33;
-	--panel: rgba(11, 18, 32, 0.9);
-	--panel-strong: #101a2f;
-	--panel-soft: rgba(8, 14, 26, 0.92);
-	--text: #f8fafc;
-	--muted: #9fb0c8;
-	--line: rgba(255, 255, 255, 0.1);
-	--line-soft: rgba(255, 255, 255, 0.07);
-	--primary: #5eead4;
-	--primary-hover: #2dd4bf;
-	--primary-strong: #22c55e;
-	--danger: #fca5a5;
-	--warning: #fde68a;
-	--shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
-	--radius: 22px;
-	--radius-sm: 14px;
+	--bg: #040b14;
+	--bg-accent: #0b1a2c;
+	--panel: rgba(8, 17, 30, 0.92);
+	--panel-strong: #101f35;
+	--panel-soft: rgba(5, 11, 20, 0.96);
+	--text: #f5f8fc;
+	--muted: #93a4bd;
+	--line: rgba(255, 255, 255, 0.09);
+	--line-soft: rgba(255, 255, 255, 0.06);
+	--primary: #2bff88;
+	--primary-hover: #17e873;
+	--primary-strong: #7dffb8;
+	--on-primary: #04170d;
+	--danger: #ff5c6c;
+	--warning: #ffb347;
+	--info: #3ec6ff;
+	--shadow: 0 22px 52px rgba(0, 0, 0, 0.4);
+	--radius: 18px;
+	--radius-sm: 12px;
 }
 
 * {
@@ -32,10 +45,10 @@ body {
 	margin: 0;
 	font-family: 'Manrope', sans-serif;
 	background:
-		radial-gradient(circle at top left, rgba(94, 234, 212, 0.16), transparent 32%),
-		radial-gradient(circle at top right, rgba(59, 130, 246, 0.13), transparent 24%),
-		radial-gradient(circle at bottom, rgba(34, 197, 94, 0.08), transparent 30%),
-		linear-gradient(180deg, #050b14 0%, var(--bg) 100%);
+		radial-gradient(circle at top left, rgba(43, 255, 136, 0.14), transparent 22%),
+		radial-gradient(circle at top right, rgba(62, 198, 255, 0.16), transparent 26%),
+		radial-gradient(circle at bottom, rgba(255, 255, 255, 0.04), transparent 30%),
+		linear-gradient(180deg, #01040a 0%, var(--bg) 100%);
 	color: var(--text);
 	min-height: 100vh;
 	line-height: 1.55;
@@ -48,7 +61,7 @@ body::before {
 	position: fixed;
 	inset: 0;
 	pointer-events: none;
-	background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+	background-image: linear-gradient(rgba(43, 255, 136, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(43, 255, 136, 0.04) 1px, transparent 1px);
 	background-size: 72px 72px;
 	opacity: 0.28;
 	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 95%);
@@ -78,40 +91,102 @@ p {
 	margin-top: 0;
 }
 
-.nav {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	padding: 1rem clamp(1rem, 2vw, 2rem);
-	background: rgba(7, 17, 31, 0.82);
-	backdrop-filter: blur(18px);
-	border-bottom: 1px solid var(--line-soft);
+.site-header {
 	position: sticky;
 	top: 0;
 	z-index: 20;
 }
 
-.nav a {
-	color: #d9e2f2;
-	font-weight: 700;
-	transition: color 0.2s ease, opacity 0.2s ease;
+/* Barra superiore sottile, come la riga di tab "Serie A / Coppa Italia / ..."
+   in alto su legaseriea.it: qui ospita lo stato "stagione" e i link utility */
+.nav-top {
+	background: #01060d;
+	border-bottom: 1px solid var(--line-soft);
 }
 
-.nav a:hover {
+.nav-top-inner {
+	width: min(1180px, calc(100% - 2rem));
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.45rem 0;
+	font-size: 0.74rem;
+}
+
+.season-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--primary-strong);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	white-space: nowrap;
+}
+
+.nav-top-links {
+	display: flex;
+	gap: 1.25rem;
+}
+
+.nav-top-links a {
+	color: var(--muted);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	transition: color 0.2s ease;
+}
+
+.nav-top-links a:hover {
 	color: #ffffff;
 }
 
-.nav-left,
-.nav-links {
+/* Barra principale: logo + tab a pillola, come il menu
+   "Fixtures and Results / Standings / ..." di legaseriea.it */
+.nav {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	gap: 1rem;
-	flex-wrap: wrap;
+	padding: 0.9rem clamp(1rem, 2vw, 2rem);
+	background: rgba(3, 8, 15, 0.88);
+	backdrop-filter: blur(20px);
+	border-bottom: 1px solid var(--line-soft);
+	box-shadow: 0 1px 0 rgba(43, 255, 136, 0.08) inset;
 }
 
 .nav-links {
-	justify-content: flex-end;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+}
+
+.nav-pill {
+	padding: 0.5rem 1.15rem;
+	border-radius: 999px;
+	font-weight: 800;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #d9e2f2;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid var(--line-soft);
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-pill:hover {
+	background: rgba(43, 255, 136, 0.12);
+	border-color: rgba(43, 255, 136, 0.3);
+	color: #ffffff;
+}
+
+.nav-pill.active {
+	background: var(--primary);
+	border-color: transparent;
+	color: var(--on-primary);
 }
 
 .logo {
@@ -119,16 +194,18 @@ p {
 	align-items: center;
 	gap: 0.45rem;
 	font-weight: 800;
-	font-size: 1.08rem;
+	font-size: 1.05rem;
 	letter-spacing: 0.01em;
 	color: #fff;
 	white-space: nowrap;
+	text-transform: uppercase;
 }
 
 .logo::before {
-	content: '◉';
+	content: 'â—†';
 	color: var(--primary);
-	font-size: 0.85rem;
+	font-size: 0.78rem;
+	text-shadow: 0 0 12px rgba(43, 255, 136, 0.7);
 }
 
 .container {
@@ -148,7 +225,7 @@ p {
 .list-item,
 .dashboard-card,
 .surface {
-	background: linear-gradient(180deg, rgba(16, 26, 47, 0.98), rgba(10, 17, 31, 0.96));
+	background: linear-gradient(180deg, rgba(18, 32, 52, 0.98), rgba(6, 12, 22, 0.98));
 	border: 1px solid var(--line-soft);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
@@ -182,6 +259,23 @@ p {
 	color: var(--muted);
 }
 
+.page-header,
+.header,
+.dashboard-header {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.page-header h1,
+.header h1,
+.dashboard-header h1,
+.page-header h2,
+.header h2,
+.dashboard-header h2 {
+	text-transform: none;
+	letter-spacing: -0.03em;
+}
+
 .eyebrow,
 .hero-badge,
 .badge,
@@ -192,25 +286,26 @@ p {
 	gap: 0.4rem;
 	padding: 0.45rem 0.85rem;
 	border-radius: 999px;
-	font-size: 0.82rem;
+	font-size: 0.76rem;
 	font-weight: 800;
 	letter-spacing: 0.02em;
 	border: 1px solid transparent;
+	text-transform: uppercase;
 }
 
 .hero-badge,
 .badge,
 .pill {
-	background: rgba(94, 234, 212, 0.1);
-	border-color: rgba(94, 234, 212, 0.22);
-	color: #9ff3e5;
+	background: rgba(43, 255, 136, 0.12);
+	border-color: rgba(43, 255, 136, 0.32);
+	color: #bdf7d6;
 }
 
 .status-badge,
 .hero-chip {
-	background: rgba(59, 130, 246, 0.12);
-	border-color: rgba(59, 130, 246, 0.22);
-	color: #bfdbfe;
+	background: rgba(62, 198, 255, 0.14);
+	border-color: rgba(62, 198, 255, 0.3);
+	color: #cdeeff;
 }
 
 .field {
@@ -220,8 +315,11 @@ p {
 .field label {
 	display: block;
 	margin-bottom: 0.4rem;
-	color: #d8e2f1;
+	color: #dce4f0;
 	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	font-size: 0.78rem;
 }
 
 .field input,
@@ -233,7 +331,7 @@ textarea {
 	width: 100%;
 	padding: 0.85rem 0.95rem;
 	border-radius: var(--radius-sm);
-	border: 1px solid rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.11);
 	background: var(--panel-soft);
 	color: #ffffff;
 	outline: none;
@@ -253,7 +351,7 @@ input:focus,
 select:focus,
 textarea:focus {
 	border-color: var(--primary);
-	box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.15);
+	box-shadow: 0 0 0 4px rgba(43, 255, 136, 0.16);
 }
 
 .actions,
@@ -280,13 +378,16 @@ button,
 	align-items: center;
 	justify-content: center;
 	gap: 0.4rem;
-	padding: 0.75rem 1rem;
-	border-radius: var(--radius-sm);
+	padding: 0.75rem 1.15rem;
+	border-radius: 999px;
 	font-weight: 800;
 	border: 1px solid transparent;
 	cursor: pointer;
 	transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 	min-height: 2.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	font-size: 0.82rem;
 }
 
 .btn:hover,
@@ -305,8 +406,8 @@ button:hover,
 .card-action-primary,
 .surface-link.primary {
 	background: linear-gradient(135deg, var(--primary), var(--primary-strong));
-	color: #07111f;
-	box-shadow: 0 14px 28px rgba(34, 197, 94, 0.22);
+	color: var(--on-primary);
+	box-shadow: 0 14px 28px rgba(43, 255, 136, 0.22);
 }
 
 .btn.primary:hover,
@@ -315,7 +416,7 @@ button:hover,
 .action-primary:hover,
 .card-action-primary:hover,
 .surface-link.primary:hover {
-	background: linear-gradient(135deg, var(--primary-hover), #16a34a);
+	background: linear-gradient(135deg, var(--primary-hover), var(--primary));
 }
 
 .btn.secondary,
@@ -325,7 +426,7 @@ button:hover,
 .card-action-secondary,
 .team-link,
 .surface-link.secondary {
-	background: rgba(255, 255, 255, 0.06);
+	background: rgba(255, 255, 255, 0.05);
 	color: #ffffff;
 	border-color: rgba(255, 255, 255, 0.1);
 }
@@ -338,6 +439,7 @@ button:hover,
 .team-link:hover,
 .surface-link.secondary:hover {
 	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(43, 255, 136, 0.3);
 }
 
 .error {
@@ -355,7 +457,7 @@ button:hover,
 table {
 	width: 100%;
 	border-collapse: collapse;
-	background: rgba(6, 12, 22, 0.35);
+	background: rgba(6, 12, 22, 0.42);
 }
 
 th,
@@ -367,26 +469,40 @@ td {
 }
 
 th {
-	color: #c7d2e5;
+	color: #dfe7f4;
 	font-size: 0.82rem;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
-	background: rgba(255, 255, 255, 0.03);
+	background: rgba(255, 255, 255, 0.025);
+	border-bottom: 2px solid rgba(43, 255, 136, 0.25);
 }
 
 tr:hover td {
-	background: rgba(255, 255, 255, 0.02);
+	background: rgba(43, 255, 136, 0.04);
 }
 
 .hero {
 	display: grid;
 	place-items: center;
 	text-align: center;
-	padding: clamp(4rem, 10vw, 8rem) 1rem;
+	padding: clamp(4rem, 10vw, 7rem) 1rem 4rem;
+	position: relative;
+}
+
+.hero::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 100%;
+	background: linear-gradient(135deg, rgba(43, 255, 136, 0.1), transparent 25%, rgba(62, 198, 255, 0.12));
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), transparent 85%);
+	pointer-events: none;
 }
 
 .hero-content {
 	max-width: 760px;
+	position: relative;
+	z-index: 1;
 }
 
 .hero h1,
@@ -395,8 +511,16 @@ tr:hover td {
 .header h1,
 .dashboard-header h1 {
 	font-size: clamp(2.2rem, 5vw, 4.5rem);
-	line-height: 0.96;
+	line-height: 0.94;
 	margin-bottom: 1rem;
+}
+
+.hero h1,
+.hero .title {
+	background: linear-gradient(135deg, #ffffff 35%, var(--primary-strong) 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
 }
 
 .hero p,
@@ -424,10 +548,46 @@ tr:hover td {
 
 .torneo-card {
 	padding: 1.2rem;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
+	display: flex;
+	flex-direction: column;
 	gap: 1rem;
+	border-left: 4px solid var(--primary);
+	transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.torneo-card:hover {
+	border-left-color: var(--primary-strong);
+	transform: translateY(-2px);
+	box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Riga superiore della card, come l'etichetta "Matchday 1" sopra
+   ogni incontro nelle card di legaseriea.it */
+.torneo-card-top {
+	display: flex;
 	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.competition-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.72rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--muted);
+}
+
+.competition-tag::before {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--primary);
+	box-shadow: 0 0 8px rgba(43, 255, 136, 0.8);
 }
 
 .torneo-left {
@@ -443,7 +603,7 @@ tr:hover td {
 	border-radius: 16px;
 	display: grid;
 	place-items: center;
-	background: linear-gradient(135deg, rgba(94, 234, 212, 0.18), rgba(59, 130, 246, 0.18));
+	background: linear-gradient(135deg, rgba(43, 255, 136, 0.2), rgba(62, 198, 255, 0.18));
 	border: 1px solid rgba(255, 255, 255, 0.08);
 	font-size: 1.25rem;
 }
@@ -485,6 +645,11 @@ tr:hover td {
 .score {
 	font-size: 1.25rem;
 	letter-spacing: 0.04em;
+	color: var(--primary-strong);
+	background: var(--panel-strong);
+	padding: 0.3rem 0.85rem;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--line-soft);
 }
 
 .vs {
@@ -496,6 +661,16 @@ tr:hover td {
 	border-top: 1px solid rgba(255, 255, 255, 0.08);
 	padding-top: 1rem;
 	margin-top: 1rem;
+}
+
+.hero-buttons {
+	margin-top: 1.4rem;
+}
+
+.hero-buttons .btn.secondary,
+.card-actions .btn.secondary,
+.actions .btn.secondary {
+	background: rgba(255, 255, 255, 0.05);
 }
 
 .list-item,
@@ -541,6 +716,7 @@ tr:hover td {
 .detail-value {
 	font-size: 1.05rem;
 	font-weight: 800;
+	color: var(--primary-strong);
 }
 
 .card h1,
@@ -569,20 +745,115 @@ tr:hover td {
 	text-align: center;
 }
 
+/* ---------------------------------------------------------------- */
+/* Classifica in stile Serie A: numero posizione, squadra e punti   */
+/* ---------------------------------------------------------------- */
+
+.rank {
+	font-family: 'Space Grotesk', sans-serif;
+	font-weight: 700;
+	font-size: 1rem;
+	color: var(--muted);
+	width: 2.5rem;
+	text-align: center;
+}
+
+.team {
+	font-weight: 700;
+	color: var(--text);
+}
+
+.pts {
+	font-weight: 800;
+	font-size: 1.05rem;
+	color: var(--primary-strong);
+}
+
+/* "Stemma" circolare con iniziale della squadra, al posto del logo club
+   che legaseriea.it mostra in classifica e nelle card partita */
+.team-cell {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.crest {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: linear-gradient(135deg, rgba(43, 255, 136, 0.25), rgba(62, 198, 255, 0.2));
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	font-family: 'Space Grotesk', sans-serif;
+	font-weight: 800;
+	font-size: 0.78rem;
+	color: #ffffff;
+}
+
+/*
+  Fasce qualificazione/retrocessione, come nella classifica di
+  legaseriea.it: barra colorata a sinistra della cella posizione.
+  Pensata per una classifica a ~20 squadre:
+    - 1Âª-4Âª posizione  -> Champions League (verde)
+    - 5Âª posizione     -> Europa League (ciano)
+    - 6Âª posizione     -> Conference League (arancio)
+    - ultime 3         -> retrocessione (rosso)
+  Se i tuoi tornei hanno meno squadre, modifica o elimina queste regole.
+*/
+tbody tr:nth-child(-n + 4) .rank {
+	border-left: 4px solid var(--primary);
+}
+
+tbody tr:nth-child(5) .rank {
+	border-left: 4px solid var(--info);
+}
+
+tbody tr:nth-child(6) .rank {
+	border-left: 4px solid var(--warning);
+}
+
+tbody tr:nth-last-child(-n + 3) .rank {
+	border-left: 4px solid var(--danger);
+}
+
+/* ---------------------------------------------------------------- */
+/* Badge "live" opzionale, da usare aggiungendo class="status-badge   */
+/* live" a una partita in corso                                      */
+/* ---------------------------------------------------------------- */
+
+@keyframes pulse-live {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgba(255, 92, 108, 0.5);
+	}
+
+	50% {
+		box-shadow: 0 0 0 6px rgba(255, 92, 108, 0);
+	}
+}
+
+.status-badge.live {
+	background: rgba(255, 92, 108, 0.16);
+	border-color: rgba(255, 92, 108, 0.4);
+	color: #ffd6da;
+	animation: pulse-live 1.6s infinite;
+}
+
 @media (max-width: 900px) {
-	.torneo-card {
-		grid-template-columns: 1fr;
+	.nav-top-inner {
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 
 	.nav {
-		align-items: flex-start;
-		flex-direction: column;
+		flex-wrap: wrap;
 	}
 
-	.nav-links,
-	.nav-left {
+	.nav-links {
 		width: 100%;
-		justify-content: flex-start;
 	}
 }
 

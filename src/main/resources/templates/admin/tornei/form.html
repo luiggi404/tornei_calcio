@@ -40,6 +40,7 @@
                 <div class="field">
                     <label>Anno</label>
                     <input type="date" th:field="*{anno}">
+                    <div class="error" th:if="${#fields.hasErrors('anno')}" th:errors="*{anno}"></div>
                 </div>
 
                 <div class="field">

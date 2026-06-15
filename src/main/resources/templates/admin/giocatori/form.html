@@ -40,6 +40,7 @@
 			<div class="field">
 				<label>Data di nascita</label>
 				<input type="date" th:field="*{dataNascita}">
+				<div class="error" th:if="${#fields.hasErrors('dataNascita')}" th:errors="*{dataNascita}"></div>
 			</div>
 			<div class="field">
 				<label>Altezza(cm)</label>
