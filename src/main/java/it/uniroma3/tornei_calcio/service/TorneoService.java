@@ -1,7 +1,6 @@
 package it.uniroma3.tornei_calcio.service;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +29,7 @@ public class TorneoService {
         return this.torneoRepository.findById(id);
     }
     public List<Torneo> findAll(){
-        return this.torneoRepository.findAll();
+        return this.torneoRepository.findAllWithSquadre();
     }
 
     public List<RigaClassifica> getClassifica(Long torneoId) {

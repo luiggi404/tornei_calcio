@@ -42,7 +42,7 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws 
         // Aggiungi questa riga per permettere a Spring di visualizzare la pagina di errore
         authorize.requestMatchers("/error").permitAll();
         // 1. Rotte pubbliche in GET (Home, registrazione, asset statici ed eventuali rotte pubbliche del torneo)
-        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/css/**", "/images/**", "/favicon.ico").permitAll();
+        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/css/**", "/images/**", "/favicon.ico", "/authentication/register", "/authentication/login").permitAll();
         
         // Se vuoi che chiunque possa vedere i tornei o le partite senza essere loggato, aggiungile qui:
         authorize.requestMatchers(HttpMethod.GET, "/tornei/**", "/squadre/**", "/commenti/**","/partite/**").permitAll();

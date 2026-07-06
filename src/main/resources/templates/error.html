@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Errore - TorneiCalcio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-left">
+        <a href="/" class="logo">⚽ TorneiCalcio</a>
+        <a href="/tornei">Tornei</a>
+        <a href="/squadre/list">Squadre</a>
+    </div>
+    <div class="nav-links">
+        <a href="/authentication/login">Login</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge" th:text="'Errore ' + ${status}">Errore</div>
+
+        <h1 th:switch="${status}">
+            <span th:case="403">Accesso negato</span>
+            <span th:case="404">Pagina non trovata</span>
+            <span th:case="*">Qualcosa è andato storto</span>
+        </h1>
+
+        <p th:switch="${status}">
+            <span th:case="403">Non hai i permessi necessari per vedere questa pagina. Se pensi sia un errore, contatta un amministratore.</span>
+            <span th:case="404">La pagina che cerchi non esiste o è stata spostata.</span>
+            <span th:case="*">Si è verificato un problema imprevisto. Riprova più tardi.</span>
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/" class="btn primary">Torna alla home</a>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

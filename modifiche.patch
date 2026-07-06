@@ -1,0 +1,215 @@
+diff --git a/src/main/java/it/uniroma3/tornei_calcio/authentication/ConfigurazioneSicurezza.java b/src/main/java/it/uniroma3/tornei_calcio/authentication/ConfigurazioneSicurezza.java
+index 710562c..b822ee9 100644
+--- a/src/main/java/it/uniroma3/tornei_calcio/authentication/ConfigurazioneSicurezza.java
++++ b/src/main/java/it/uniroma3/tornei_calcio/authentication/ConfigurazioneSicurezza.java
+@@ -42,7 +42,7 @@ protected SecurityFilterChain configure(final HttpSecurity httpSecurity) throws
+         // Aggiungi questa riga per permettere a Spring di visualizzare la pagina di errore
+         authorize.requestMatchers("/error").permitAll();
+         // 1. Rotte pubbliche in GET (Home, registrazione, asset statici ed eventuali rotte pubbliche del torneo)
+-        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/css/**", "/images/**", "/favicon.ico").permitAll();
++        authorize.requestMatchers(HttpMethod.GET, "/", "/index", "/css/**", "/images/**", "/favicon.ico", "/authentication/register", "/authentication/login").permitAll();
+         
+         // Se vuoi che chiunque possa vedere i tornei o le partite senza essere loggato, aggiungile qui:
+         authorize.requestMatchers(HttpMethod.GET, "/tornei/**", "/squadre/**", "/commenti/**","/partite/**").permitAll();
+diff --git a/src/main/java/it/uniroma3/tornei_calcio/controller/AuthenticationController.java b/src/main/java/it/uniroma3/tornei_calcio/controller/AuthenticationController.java
+index 86e9294..3a5113e 100644
+--- a/src/main/java/it/uniroma3/tornei_calcio/controller/AuthenticationController.java
++++ b/src/main/java/it/uniroma3/tornei_calcio/controller/AuthenticationController.java
+@@ -42,10 +42,6 @@ public class AuthenticationController {
+     public String login(Model model) {
+         return "authentication/login";
+     }
+-    @GetMapping("/admin/index")
+-    public String index() {
+-        return "admin/index";
+-    }
+     @PostMapping("/register")
+     public String registraUtente(@Valid @ModelAttribute Utente utente,
+          BindingResult bindingResultUtente, 
+diff --git a/src/main/java/it/uniroma3/tornei_calcio/controller/PartitaController.java b/src/main/java/it/uniroma3/tornei_calcio/controller/PartitaController.java
+index 01a9c9a..5beabdd 100644
+--- a/src/main/java/it/uniroma3/tornei_calcio/controller/PartitaController.java
++++ b/src/main/java/it/uniroma3/tornei_calcio/controller/PartitaController.java
+@@ -45,11 +45,6 @@ public class PartitaController {
+         return "partite/list";
+     }
+     
+-    @GetMapping("/{id}")
+-    public String show(@PathVariable Long id, Model model) {
+-        return new String();
+-    }
+-
+     @GetMapping("/admin/partite/new")
+     public String createForm(Model model) {
+         Partita partita = new Partita();
+diff --git a/src/main/java/it/uniroma3/tornei_calcio/controller/SquadraController.java b/src/main/java/it/uniroma3/tornei_calcio/controller/SquadraController.java
+index 57b0ec8..347964e 100644
+--- a/src/main/java/it/uniroma3/tornei_calcio/controller/SquadraController.java
++++ b/src/main/java/it/uniroma3/tornei_calcio/controller/SquadraController.java
+@@ -21,33 +21,32 @@ import org.springframework.web.bind.annotation.RequestBody;
+ 
+ 
+ @Controller
+-@RequestMapping("/squadre")
+ public class SquadraController {
+     private SquadraService squadraService;
+     public SquadraController(SquadraService squadraService) {
+         this.squadraService=squadraService;
+     }
+ 
+-    @GetMapping("/{id}")
++    @GetMapping("/squadre/{id}")
+     public String getDettagliSquadra(@PathVariable Long id,Model model) {
+         Optional<Squadra> s = squadraService.findById(id);
+         model.addAttribute("squadra",s.get());
+ 
+         return "squadre/show";
+     }
+-    @GetMapping("/list")
++    @GetMapping("/squadre/list")
+     public String getTutteSquadre(Model model) {
+         model.addAttribute("squadre",squadraService.findAll());
+         return "squadre/list";
+     }
+     
+-    @GetMapping("/admin/new")
++    @GetMapping("/admin/squadre/new")
+     public String creazioneSquadra(Model model) {
+         Squadra squadra = new Squadra();
+         model.addAttribute("squadra",squadra);
+         return "admin/squadre/form";
+     }
+-    @PostMapping("/admin/new")
++    @PostMapping("/admin/squadre/new")
+     public String save(@Valid @ModelAttribute Squadra squadra, BindingResult bindingResult,Model model) {
+         
+         if(!bindingResult.hasErrors()){
+@@ -58,7 +57,7 @@ public class SquadraController {
+             return "admin/squadre/form";
+         }
+     }
+-    @GetMapping("/admin/{id}/modifica")
++    @GetMapping("/admin/squadre/{id}/modifica")
+     public String modificaSquadra(@PathVariable Long id,Model model) {
+         Optional<Squadra> optional = squadraService.findById(id);
+         if(!optional.isEmpty()){
+@@ -70,7 +69,7 @@ public class SquadraController {
+             return "redirect:/squadre";
+         }
+     }
+-    @PostMapping("/admin/{id}/delete")
++    @PostMapping("/admin/squadre/{id}/delete")
+     public String delete(@PathVariable Long id, Model model) {
+         Optional<Squadra> opt = squadraService.findById(id);
+         if (opt.isPresent()) {
+diff --git a/src/main/java/it/uniroma3/tornei_calcio/controller/TorneoController.java b/src/main/java/it/uniroma3/tornei_calcio/controller/TorneoController.java
+index 5a90321..f5c81e9 100644
+--- a/src/main/java/it/uniroma3/tornei_calcio/controller/TorneoController.java
++++ b/src/main/java/it/uniroma3/tornei_calcio/controller/TorneoController.java
+@@ -27,7 +27,6 @@ import org.springframework.web.bind.annotation.PostMapping;
+ import java.time.LocalDate;
+ 
+ @Controller
+-@RequestMapping("/tornei")
+ public class TorneoController {
+     private final SquadraService squadraService;
+     private final TorneoService torneoService;
+@@ -39,13 +38,13 @@ public class TorneoController {
+         this.objectMapper = objectMapper;
+     }
+ 
+-    @GetMapping
++    @GetMapping("/tornei")
+     public String list(Model model){
+         model.addAttribute("tornei", torneoService.findAll());
+         return "tornei/list";
+     }
+ 
+-    @GetMapping("/{id}")
++    @GetMapping("/tornei/{id}")
+     public String show (@PathVariable Long id, Model model){
+         Optional<Torneo> optional = torneoService.findById(id);
+         if(optional.isPresent()){
+@@ -58,7 +57,7 @@ public class TorneoController {
+         return "tornei/show";
+     }
+ 
+-    @GetMapping("{id}/classifica")
++    @GetMapping("/tornei/{id}/classifica")
+     public String classifica(@PathVariable Long id, Model model) {
+         Torneo torneo = torneoService.findById(id).orElse(null);
+         List<ClassificaDTO> classificaDTO = torneoService.getClassificaDTO(id);
+@@ -73,7 +72,7 @@ public class TorneoController {
+         return "tornei/classifica";
+     }
+ 
+-    @GetMapping("/{id}/calendario")
++    @GetMapping("/tornei/{id}/calendario")
+     public String getCalendario(@PathVariable Long id, Model model) {
+         Optional<Torneo> t = torneoService.findById(id);
+         model.addAttribute("partite", torneoService.getPartiteProgrammate(id));
+diff --git a/src/main/resources/templates/admin/index.html b/src/main/resources/templates/admin/index.html
+index 125bec4..73f0125 100644
+--- a/src/main/resources/templates/admin/index.html
++++ b/src/main/resources/templates/admin/index.html
+@@ -28,7 +28,7 @@
+                 <h2>Crea e aggiorna competizioni</h2>
+                 <p class="muted">Gestione calendario, squadre iscritte e contenuti pubblici.</p>
+                 <div class="actions">
+-                    <a class="btn primary" href="/tornei/admin/tornei/new">Nuovo torneo</a>
++                    <a class="btn primary" href="/admin/tornei/new">Nuovo torneo</a>
+                     <a class="btn secondary" href="/tornei">Vai ai tornei</a>
+                 </div>
+             </div>
+diff --git a/src/main/resources/templates/admin/squadre/form.html b/src/main/resources/templates/admin/squadre/form.html
+index d99c186..3e80f57 100644
+--- a/src/main/resources/templates/admin/squadre/form.html
++++ b/src/main/resources/templates/admin/squadre/form.html
+@@ -23,7 +23,7 @@
+             <p class="muted">Compila i dati principali della squadra.</p>
+ 
+             <form th:object="${squadra}"
+-                  th:action="@{/squadre/admin/new}"
++                  th:action="@{/admin/squadre/new}"
+                   method="post">
+                 <input type="hidden" th:field="*{id}">
+                 <div class="field">
+diff --git a/src/main/resources/templates/admin/tornei/form.html b/src/main/resources/templates/admin/tornei/form.html
+index 5220270..a00a769 100644
+--- a/src/main/resources/templates/admin/tornei/form.html
++++ b/src/main/resources/templates/admin/tornei/form.html
+@@ -22,7 +22,7 @@
+             <h1 th:text="${torneo.id == null ? 'Nuovo torneo' : 'Modifica torneo'}">Torneo</h1>
+             <p class="muted">Compila i dati del torneo e associa le squadre partecipanti.</p>
+ 
+-            <form th:object="${torneo}" th:action="@{/tornei/admin/tornei}" method="post">
++            <form th:object="${torneo}" th:action="@{/admin/tornei}" method="post">
+                 <input type="hidden" th:field="*{id}">
+                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+ 
+diff --git a/src/main/resources/templates/squadre/list.html b/src/main/resources/templates/squadre/list.html
+index e8bf83c..1818476 100644
+--- a/src/main/resources/templates/squadre/list.html
++++ b/src/main/resources/templates/squadre/list.html
+@@ -45,7 +45,7 @@
+ 						<td th:text="${s.citta}"></td>
+ 						<td th:text="${s.giocatori != null ? s.giocatori.size() : 0}"></td>
+ 						<td>
+-							<form th:action="@{'/squadre/admin/' + ${s.id} + '/delete'}" method="post">
++							<form th:action="@{'/admin/squadre/' + ${s.id} + '/delete'}" method="post">
+ 								<button type="submit">Elimina</button>
+ 							</form>
+ 						</td>
+diff --git a/src/main/resources/templates/tornei/list.html b/src/main/resources/templates/tornei/list.html
+index ff3a1af..98833ca 100644
+--- a/src/main/resources/templates/tornei/list.html
++++ b/src/main/resources/templates/tornei/list.html
+@@ -62,7 +62,7 @@
+                 <a class="btn primary" th:href="@{'/tornei/' + ${torneo.id} + '/calendario'}">Calendario</a>
+                 <a sec:authorize="hasAuthority('ADMIN')"
+    class="btn secondary"
+-   th:href="@{'/tornei/admin/tornei/' + ${torneo.id} + '/modifica'}">Modifica</a>
++   th:href="@{'/admin/tornei/' + ${torneo.id} + '/modifica'}">Modifica</a>
+             </div>
+ 
+         </div>
