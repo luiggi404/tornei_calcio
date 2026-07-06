@@ -12,6 +12,10 @@
 	<a href="/" class="logo">⚽ TorneiCalcio</a>
 	<a href="/authentication/login">Login</a>
 	<a href="/">Home</a>
+	<form class="nav-logout" th:action="@{/logout}" method="post">
+		<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+		<button type="submit">Logout</button>
+	</form>
 </nav>
 
 <div class="container">

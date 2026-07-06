@@ -13,6 +13,10 @@
             <a href="/tornei">Tornei</a>
             <a href="/squadre/list">Squadre</a>
             <a href="/authentication/login">Login</a>
+            <form class="nav-logout" th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">Logout</button>
+            </form>
         </div>
     </nav>
 
@@ -50,6 +54,16 @@
                 <div class="actions">
                     <a class="btn primary" href="/admin/partite/new">Nuova partita</a>
                     <a class="btn secondary" href="/partite">Lista partite</a>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="badge">Squadre</div>
+                <h2>Inserisci e modifica squadre</h2>
+                <p class="muted">Crea una nuova squadra o apri l'elenco per modificarne una esistente.</p>
+                <div class="actions">
+                    <a class="btn primary" href="/squadre/admin/new">Nuova squadra</a>
+                    <a class="btn secondary" href="/squadre/list">Lista squadre</a>
                 </div>
             </div>
         </div>

@@ -164,29 +164,29 @@ p {
 	flex-wrap: wrap;
 }
 
-.nav-pill {
-	padding: 0.5rem 1.15rem;
-	border-radius: 999px;
-	font-weight: 800;
-	font-size: 0.8rem;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
-	color: #d9e2f2;
-	background: rgba(255, 255, 255, 0.05);
-	border: 1px solid var(--line-soft);
-	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+.nav-logout {
+	display: inline-flex;
+	margin: 0;
 }
 
-.nav-pill:hover {
-	background: rgba(43, 255, 136, 0.12);
-	border-color: rgba(43, 255, 136, 0.3);
+
+.nav-logout button {
+	appearance: none;
+	-webkit-appearance: none;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	line-height: 1;
+	cursor: pointer;
+	color: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+}
+
+.nav-logout button:hover {
 	color: #ffffff;
-}
-
-.nav-pill.active {
-	background: var(--primary);
-	border-color: transparent;
-	color: var(--on-primary);
 }
 
 .logo {

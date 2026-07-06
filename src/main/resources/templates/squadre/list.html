@@ -45,8 +45,9 @@
 						<td th:text="${s.citta}"></td>
 						<td th:text="${s.giocatori != null ? s.giocatori.size() : 0}"></td>
 						<td>
+							<a class="btn secondary" th:href="@{'/squadre/admin/' + ${s.id} + '/modifica'}">Modifica</a>
 							<form th:action="@{'/squadre/admin/' + ${s.id} + '/delete'}" method="post">
-								<button type="submit">Elimina</button>
+								<button class="btn secondary" type="submit">Elimina</button>
 							</form>
 						</td>
 					</tr>

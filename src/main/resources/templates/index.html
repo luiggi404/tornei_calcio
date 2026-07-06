@@ -18,6 +18,10 @@
     <div class="nav-links">
         <a href="/authentication/login">Login</a>
         <a href="/admin/index">Admin</a>
+        <form class="nav-logout" th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit">Logout</button>
+        </form>
     </div>
 </nav>
 
